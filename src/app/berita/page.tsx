@@ -28,7 +28,7 @@ export default function BeritaPage() {
         {/* Hero */}
         <section className="pt-4 pb-6 sm:pt-6 sm:pb-10">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[10px] border border-navy-royal/45 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_20px_50px_-18px_rgba(11,21,40,0.5)]">
+            <div className="rounded-[10px] border border-gold/25 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_24px_54px_-18px_rgba(7,16,32,0.52)]">
               <nav
                 aria-label="Breadcrumb"
                 className="mb-6 flex items-center gap-2 text-xs font-medium text-ice/80"
@@ -44,13 +44,14 @@ export default function BeritaPage() {
                 <div className="lg:col-span-7">
                   <Badge
                     variant="outline"
-                    className="mb-4 border-surface/25 bg-surface/10 text-ice"
+                    className="mb-4 border-gold/40 bg-gold/10 text-gold"
                   >
-                    <BookOpen className="text-powder" data-icon="inline-start" />
+                    <BookOpen className="text-gold" data-icon="inline-start" />
                     Berita &amp; Referensi
                   </Badge>
-                  <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-surface sm:text-5xl lg:text-[54px]">
-                    Cerita Pemulihan &amp; Riset Herbal
+                  <h1 className="font-display text-[clamp(2.125rem,4vw,3.375rem)] leading-[1.08] text-surface">
+                    Cerita Pemulihan &amp;{" "}
+                    <span className="italic text-gold">Riset Herbal</span>
                   </h1>
                   <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ice/85 sm:text-lg">
                     Artikel, studi kasus, dan referensi terbaru seputar peran
@@ -86,7 +87,7 @@ export default function BeritaPage() {
                   <Card className="bg-surface text-foreground shadow-lg">
                     <CardContent className="flex flex-col gap-3">
                       <Badge variant="mint">Artikel Terbaru</Badge>
-                      <h2 className="text-xl font-extrabold leading-snug text-foreground">
+                      <h2 className="font-sans text-xl font-bold leading-snug text-foreground">
                         {featured.title}
                       </h2>
                       <p className="text-sm leading-relaxed text-muted-foreground">

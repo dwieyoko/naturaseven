@@ -4,6 +4,7 @@ import { ArrowUpRight, CheckCircle2, MessageCircle, ShieldCheck } from "lucide-r
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { Reveal } from "@/components/reveal";
 import { TrackedAnchor } from "@/components/tracked-link";
 import {
   SITE_CONFIG,
@@ -14,9 +15,10 @@ import {
 
 export function PricingCtaSection() {
   return (
-    <section id="harga" className="py-16 sm:py-24">
+    <section id="harga" className="scroll-mt-24 py-18 sm:py-24">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-[10px] border border-navy-royal/45 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_20px_50px_-18px_rgba(11,21,40,0.5)]">
+        <Reveal>
+          <div className="overflow-hidden rounded-[10px] border border-gold/25 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_24px_54px_-18px_rgba(7,16,32,0.52)]">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left Product Cutout Stage */}
             <div className="lg:col-span-5">
@@ -49,13 +51,14 @@ export function PricingCtaSection() {
             <div className="lg:col-span-7">
               <Badge
                 variant="outline"
-                className="border-surface/25 bg-surface/10 text-ice"
+                className="border-gold/35 bg-gold/10 text-gold"
               >
                 Harga Resmi &amp; Pemesanan
               </Badge>
 
-              <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.02em] text-surface sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-                Pesan Channa Seven Langsung Melalui WhatsApp Resmi
+              <h2 className="font-display mt-4 text-[clamp(1.75rem,2.8vw,2.625rem)] leading-[1.12] text-surface">
+                Pesan Channa Seven Langsung Melalui{" "}
+                <span className="italic text-gold">WhatsApp Resmi</span>
               </h2>
 
               <p className="mt-3 max-w-[54ch] text-base text-ice/85">
@@ -141,17 +144,18 @@ export function PricingCtaSection() {
 
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-ice/85">
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="size-4 text-powder" />
+                  <ShieldCheck className="size-4 text-gold" />
                   BPOM {SITE_CONFIG.legal.izinEdar}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="size-4 text-powder" />
+                  <CheckCircle2 className="size-4 text-gold" />
                   WhatsApp Resmi {SITE_CONFIG.contact.whatsappDisplay}
                 </span>
               </div>
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

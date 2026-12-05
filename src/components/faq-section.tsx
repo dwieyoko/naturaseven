@@ -8,6 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/reveal";
 import { TrackedAnchor } from "@/components/tracked-link";
 import {
   PRODUCT_FAQS,
@@ -38,38 +39,42 @@ export function FaqSection({
   return (
     <section
       id={id}
-      className="bg-navy-stage-alt py-20 text-surface sm:py-24"
+      className="scroll-mt-24 bg-navy-stage-alt py-18 text-surface sm:py-24"
     >
       <div className="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-sm font-bold text-powder">Tanya Jawab</p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-surface sm:text-4xl">
-              {heading}
-            </h2>
-            <p className="mt-2.5 max-w-[54ch] text-base text-ice/85">
-              {subheading}
-            </p>
+        <Reveal>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-gold">
+                Tanya Jawab
+              </p>
+              <h2 className="font-display mt-2 text-[clamp(1.75rem,2.7vw,2.5rem)] leading-[1.14] text-surface">
+                {heading}
+              </h2>
+              <p className="mt-2.5 max-w-[54ch] text-base text-ice/85">
+                {subheading}
+              </p>
+            </div>
+            <Button
+              variant="surface"
+              size="default"
+              className="shrink-0"
+              render={
+                <TrackedAnchor
+                  eventName="whatsapp_click"
+                  eventLocation={`${id}_button`}
+                  eventLabel="Tanya via WhatsApp"
+                  href={buildWhatsAppUrl(waPrompt)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              }
+            >
+              <MessageCircle data-icon="inline-start" />
+              Tanya via WhatsApp
+            </Button>
           </div>
-          <Button
-            variant="surface"
-            size="default"
-            className="shrink-0"
-            render={
-              <TrackedAnchor
-                eventName="whatsapp_click"
-                eventLocation={`${id}_button`}
-                eventLabel="Tanya via WhatsApp"
-                href={buildWhatsAppUrl(waPrompt)}
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
-          >
-            <MessageCircle data-icon="inline-start" />
-            Tanya via WhatsApp
-          </Button>
-        </div>
+        </Reveal>
 
         <div className="mt-10 rounded-[10px] border border-surface/15 bg-surface px-6 text-foreground sm:px-8 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.45)]">
           <Accordion>

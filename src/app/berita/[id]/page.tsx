@@ -80,7 +80,7 @@ export default async function BeritaDetailPage({
                 ))}
               </div>
 
-              <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.02em] text-foreground sm:text-4xl">
+              <h1 className="font-display mt-4 text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] text-foreground">
                 {article.title}
               </h1>
 
@@ -202,7 +202,7 @@ export default async function BeritaDetailPage({
 
           {/* Related Articles */}
           <div className="mt-16">
-            <h2 className="text-2xl font-extrabold text-foreground">
+            <h2 className="font-display text-2xl sm:text-3xl text-foreground">
               Artikel Terkait
             </h2>
             <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">

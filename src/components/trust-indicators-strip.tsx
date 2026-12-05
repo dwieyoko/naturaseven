@@ -37,9 +37,9 @@ export function TrustIndicatorsStrip() {
             return (
               <div
                 key={item.label}
-                className="flex items-center gap-3.5 rounded-[10px] border border-navy-royal/45 bg-navy-mid px-5 py-4 text-surface shadow-[0_8px_22px_-12px_rgba(11,21,40,0.45)]"
+                className="flex items-center gap-3.5 rounded-[10px] border border-navy-royal/45 bg-navy-mid px-5 py-4 text-surface shadow-[0_8px_22px_-12px_rgba(7,16,32,0.45)] transition-transform duration-200 hover:-translate-y-0.5"
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-surface/20 bg-surface/10 text-ice">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-gold/25 bg-surface/10 text-gold">
                   <Icon className="size-4.5" />
                 </span>
                 <div className="min-w-0">

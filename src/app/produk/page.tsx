@@ -53,7 +53,7 @@ export default function ProdukPage() {
         {/* Hero */}
         <section className="pt-4 pb-8 sm:pt-6 sm:pb-10">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[10px] border border-navy-royal/45 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_20px_50px_-18px_rgba(11,21,40,0.5)]">
+            <div className="rounded-[10px] border border-gold/25 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_24px_54px_-18px_rgba(7,16,32,0.52)]">
               <nav
                 aria-label="Breadcrumb"
                 className="mb-6 flex items-center gap-2 text-xs font-medium text-ice/80"
@@ -69,13 +69,14 @@ export default function ProdukPage() {
                 <div className="lg:col-span-7">
                   <Badge
                     variant="outline"
-                    className="mb-4 border-surface/25 bg-surface/10 text-ice"
+                    className="mb-4 border-gold/40 bg-gold/10 text-gold"
                   >
-                    <ShieldCheck className="text-powder" data-icon="inline-start" />
+                    <ShieldCheck className="text-gold" data-icon="inline-start" />
                     Katalog Produk · BPOM {SITE_CONFIG.legal.izinEdar}
                   </Badge>
-                  <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-surface sm:text-5xl lg:text-[54px]">
-                    Solusi Kesehatan Alami &amp; Terdaftar Resmi
+                  <h1 className="font-display text-[clamp(2.125rem,4vw,3.375rem)] leading-[1.08] text-surface">
+                    Solusi Kesehatan Alami &amp;{" "}
+                    <span className="italic text-gold">Terdaftar Resmi</span>
                   </h1>
                   <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ice/85 sm:text-lg">
                     Temukan suplemen minyak ikan gabus{" "}
@@ -160,7 +161,7 @@ export default function ProdukPage() {
               <p className="text-sm font-bold text-primary">
                 Kenapa Channa Seven?
               </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">
+              <h2 className="font-display mt-2 text-[clamp(1.75rem,2.7vw,2.5rem)] leading-[1.14] text-foreground">
                 Diformulasikan untuk Kesehatan Anda
               </h2>
             </div>

@@ -28,7 +28,8 @@ interface HeroSlide {
   id: string;
   navLabel: string;
   tag: string;
-  headline: string;
+  headlineStart: string;
+  headlineAccent: string;
   description: string;
   visualType: "cutout" | "studio";
   topCallout: { label: string; value: string };
@@ -40,7 +41,8 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     id: "nutrisi",
     navLabel: "Nutrisi Alami",
     tag: "NATURAL WELLNESS",
-    headline: "Nutrisi alami. Untuk keseharian Anda.",
+    headlineStart: "Nutrisi alami.",
+    headlineAccent: "Untuk keseharian Anda.",
     description:
       "Kenali Channa Seven — minyak ikan gabus (Channa striata) kaya albumin 3,4 gr%, Omega-3 (EPA & DHA), Omega-6, Omega-9, asam amino esensial, zinc, dan tembaga dalam kemasan 70 kapsul @ 400 mg.",
     visualType: "cutout",
@@ -51,7 +53,8 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     id: "kualitas",
     navLabel: "Kualitas BPOM",
     tag: "TERDAFTAR RESMI BPOM",
-    headline: "Ekstrak murni. Teruji dan tepercaya.",
+    headlineStart: "Ekstrak murni.",
+    headlineAccent: "Teruji dan tepercaya.",
     description:
       "Diformulasikan dari Oleum Channa striata 400 mg per kapsul dengan segel hologram keaslian oleh PT Tujuh Pilar Mulia untuk membantu menjaga kadar albumin dan pemulihan jaringan tubuh.",
     visualType: "studio",
@@ -62,7 +65,8 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     id: "konsumsi",
     navLabel: "Praktis Harian",
     tag: "70 KAPSUL @ 400 MG",
-    headline: "Praktis dikonsumsi. Pesan langsung.",
+    headlineStart: "Praktis dikonsumsi.",
+    headlineAccent: "Pesan langsung.",
     description:
       "Cukup 1–2 kapsul per hari setelah makan. Dapatkan produk asli Channa Seven dengan harga konsumen resmi Rp 350.000 atau konsultasi langsung melalui WhatsApp resmi.",
     visualType: "cutout",
@@ -118,8 +122,14 @@ export function HeroSection() {
         aria-label="Sorotan produk Channa Seven"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative w-full overflow-hidden border-b border-navy-royal/45 bg-navy-stage text-surface shadow-[0_20px_50px_-18px_rgba(11,21,40,0.45)]"
+        className="relative w-full overflow-hidden border-b border-gold/20 bg-navy-stage text-surface shadow-[0_24px_56px_-18px_rgba(7,16,32,0.52)]"
       >
+        {/* Subtle Champagne Gold top hairline */}
+        <div
+          aria-hidden="true"
+          className="h-px w-full bg-[linear-gradient(90deg,transparent_0%,rgba(212,175,106,0.45)_50%,transparent_100%)]"
+        />
+
         {/* Horizontal Sliding Track */}
         <div
           data-testid="hero-slider-track"
@@ -128,20 +138,78 @@ export function HeroSection() {
         >
           {HERO_SLIDES.map((slide, idx) => {
             const HeadingTag = idx === 0 ? "h1" : "h2";
+            const isActive = idx === activeIndex;
             return (
               <div
                 key={slide.id}
-                aria-hidden={idx !== activeIndex}
+                aria-hidden={!isActive}
                 className="w-full shrink-0"
               >
-                <div className="mx-auto max-w-[1280px] px-6 pt-8 pb-20 sm:px-14 sm:pt-12 sm:pb-16 lg:px-16 lg:pt-14 lg:pb-18">
-                  <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
-                    {/* Left Copy & Conversion Controls */}
-                    <div className="flex flex-col items-start lg:col-span-7">
-                      <div className="flex flex-wrap items-center gap-2.5">
+                <div className="mx-auto max-w-[1280px] px-5 pt-4 pb-16 sm:px-14 sm:pt-11 sm:pb-16 lg:px-16 lg:pt-14 lg:pb-18">
+                  <div className="grid grid-cols-1 items-center gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
+                    {/* Visual Stage — first in mobile fold, right column on desktop */}
+                    <div className="order-1 relative flex items-center justify-center lg:order-2 lg:col-span-5">
+                      <div
+                        className={cn(
+                          "relative flex w-full max-w-[190px] items-center justify-center transition-all duration-700 sm:max-w-[330px] lg:max-w-[430px]",
+                          isActive ? "scale-100 opacity-100" : "scale-[0.97] opacity-80"
+                        )}
+                      >
+                        {slide.visualType === "studio" ? (
+                          <div className="relative aspect-[4/3.2] sm:aspect-square w-full overflow-hidden rounded-[10px] border border-surface/20 bg-navy-deep shadow-[0_20px_44px_-14px_rgba(0,0,0,0.5)]">
+                            <Image
+                              src={SITE_CONFIG.product.images.hero}
+                              alt="Kemasan asli Channa Seven di atas batu alam dengan rosemary dan kain linen"
+                              fill
+                              priority={idx === 0}
+                              sizes="(max-width: 1024px) 80vw, 38vw"
+                              className="object-cover object-center"
+                            />
+                          </div>
+                        ) : (
+                          <div className="relative flex aspect-[4/3.2] sm:aspect-square w-full items-center justify-center rounded-[10px] border border-surface/15 bg-surface/5 p-2.5 sm:p-5">
+                            <div className="relative flex size-full items-center justify-center rounded-[10px] border border-gold/25 bg-surface/10 p-2 sm:p-4">
+                              <div className="animate-hero-float relative size-full max-h-[140px] max-w-[130px] sm:max-h-[340px] sm:max-w-[300px]">
+                                <Image
+                                  src={SITE_CONFIG.product.images.cutout}
+                                  alt="Kemasan resmi Channa Seven Minyak Ikan Gabus 70 kapsul @ 400 mg"
+                                  fill
+                                  priority={idx === 0}
+                                  sizes="(max-width: 1024px) 75vw, 38vw"
+                                  className="object-contain drop-shadow-[0_24px_36px_rgba(0,0,0,0.55)]"
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Callout Badges */}
+                        <div className="hidden sm:block absolute top-4 right-0 rounded-[10px] border border-border bg-surface/95 px-4 py-2.5 text-foreground shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] sm:right-2">
+                          <p className="text-[11px] font-medium text-muted-foreground">
+                            {slide.topCallout.label}
+                          </p>
+                          <p className="text-sm font-bold text-primary">
+                            {slide.topCallout.value}
+                          </p>
+                        </div>
+
+                        <div className="hidden sm:block absolute bottom-4 left-0 rounded-[10px] border border-border bg-surface/95 px-4 py-2.5 text-foreground shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] sm:left-2">
+                          <p className="text-[11px] font-medium text-muted-foreground">
+                            {slide.bottomCallout.label}
+                          </p>
+                          <p className="text-sm font-bold text-foreground">
+                            {slide.bottomCallout.value}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Copy & Conversion Controls — below visual on mobile, left column on desktop */}
+                    <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-7">
+                      <div className="flex flex-wrap items-center gap-2">
                         <Badge
                           variant="outline"
-                          className="border-surface/25 bg-surface/10 text-surface"
+                          className="border-gold/40 bg-gold/10 text-gold tracking-wider"
                         >
                           {slide.tag}
                         </Badge>
@@ -151,12 +219,12 @@ export function HeroSection() {
                             render={
                               <button
                                 type="button"
-                                tabIndex={idx === activeIndex ? 0 : -1}
-                                className="inline-flex h-7 items-center gap-1.5 rounded-[10px] border border-surface/25 bg-surface/10 px-3.5 text-xs font-semibold text-surface transition-colors hover:bg-surface/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface"
+                                tabIndex={isActive ? 0 : -1}
+                                className="inline-flex h-7 items-center gap-1.5 rounded-[10px] border border-surface/25 bg-surface/10 px-3.5 text-xs font-semibold text-surface transition-colors hover:bg-surface/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                               />
                             }
                           >
-                            <ShieldCheck className="size-3.5" />
+                            <ShieldCheck className="size-3.5 text-gold" />
                             BPOM {SITE_CONFIG.legal.izinEdar}
                           </TooltipTrigger>
                           <TooltipContent>
@@ -166,21 +234,24 @@ export function HeroSection() {
                         </Tooltip>
                       </div>
 
-                      <HeadingTag className="mt-6 text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-surface sm:text-5xl lg:text-[54px] xl:text-[60px]">
-                        {slide.headline}
+                      <HeadingTag className="font-display mt-3 sm:mt-6 text-[clamp(2rem,4.1vw,3.625rem)] leading-[1.06] text-surface">
+                        {slide.headlineStart}{" "}
+                        <span className="block sm:inline italic text-gold">
+                          {slide.headlineAccent}
+                        </span>
                       </HeadingTag>
 
-                      <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-ice/85 sm:text-lg">
+                      <p className="mt-2.5 sm:mt-5 max-w-[56ch] text-sm leading-[1.6] text-ice/85 sm:text-[17px] sm:leading-[1.65]">
                         {slide.description}
                       </p>
 
                       {/* Price & Quick Spec Anchor */}
-                      <div className="mt-7 inline-flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[10px] border border-surface/20 bg-surface/10 px-5 py-3 text-surface">
+                      <div className="mt-4 sm:mt-7 inline-flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-[10px] border border-surface/20 bg-surface/8 px-4 py-2 sm:px-5 sm:py-3 text-surface">
                         <div>
-                          <span className="block text-[11px] font-semibold uppercase tracking-wider text-ice/80">
+                          <span className="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-gold">
                             Harga Resmi
                           </span>
-                          <span className="text-2xl font-extrabold tracking-tight tabular-nums">
+                          <span className="text-lg sm:text-2xl font-bold tracking-tight tabular-nums">
                             {formatRupiah(SITE_CONFIG.product.priceNormal)}
                           </span>
                         </div>
@@ -194,12 +265,12 @@ export function HeroSection() {
                       </div>
 
                       {/* Primary & Secondary CTAs */}
-                      <div className="mt-8 flex w-full flex-wrap items-center gap-3 sm:w-auto">
+                      <div className="mt-4 sm:mt-8 flex w-full flex-wrap items-center gap-2.5 sm:gap-3 sm:w-auto">
                         <Button
                           size="lg"
                           variant="surface"
-                          className="w-full sm:w-auto"
-                          tabIndex={idx === activeIndex ? 0 : -1}
+                          className="w-full sm:w-auto hover:-translate-y-0.5"
+                          tabIndex={isActive ? 0 : -1}
                           render={
                             <a
                               href={WHATSAPP_PURCHASE_URL}
@@ -221,8 +292,8 @@ export function HeroSection() {
                         <Button
                           variant="outline"
                           size="lg"
-                          className="w-full border-surface/35 bg-transparent text-surface hover:border-surface hover:bg-surface/10 hover:text-surface sm:w-auto"
-                          tabIndex={idx === activeIndex ? 0 : -1}
+                          className="w-full border-surface/35 bg-transparent text-surface hover:-translate-y-0.5 hover:border-surface hover:bg-surface/10 hover:text-surface sm:w-auto"
+                          tabIndex={isActive ? 0 : -1}
                           render={<a href="#mengenal-produk" />}
                         >
                           Lihat Produk
@@ -234,58 +305,6 @@ export function HeroSection() {
                           triggerSize="default"
                           triggerClassName="text-ice hover:bg-surface/10 hover:text-surface"
                         />
-                      </div>
-                    </div>
-
-                    {/* Right Product Visual Stage */}
-                    <div className="relative flex items-center justify-center lg:col-span-5">
-                      <div className="relative flex w-full max-w-[430px] items-center justify-center">
-                        {slide.visualType === "studio" ? (
-                          <div className="relative aspect-square w-full overflow-hidden rounded-[10px] border border-surface/20 bg-navy-deep shadow-[0_18px_40px_-14px_rgba(0,0,0,0.45)]">
-                            <Image
-                              src={SITE_CONFIG.product.images.hero}
-                              alt="Kemasan asli Channa Seven di atas batu alam dengan rosemary dan kain linen"
-                              fill
-                              priority={idx === 0}
-                              sizes="(max-width: 1024px) 85vw, 38vw"
-                              className="object-cover object-center"
-                            />
-                          </div>
-                        ) : (
-                          <div className="relative flex aspect-square w-full items-center justify-center rounded-[10px] border border-surface/15 bg-surface/5 p-4 sm:p-5">
-                            <div className="relative flex size-full items-center justify-center rounded-[10px] border border-surface/20 bg-surface/10 p-3 sm:p-4">
-                              <div className="animate-hero-float relative size-full max-h-[350px] max-w-[310px]">
-                                <Image
-                                  src={SITE_CONFIG.product.images.cutout}
-                                  alt="Kemasan resmi Channa Seven Minyak Ikan Gabus 70 kapsul @ 400 mg"
-                                  fill
-                                  priority={idx === 0}
-                                  sizes="(max-width: 1024px) 85vw, 38vw"
-                                  className="object-contain drop-shadow-[0_24px_36px_rgba(0,0,0,0.5)]"
-                                />
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Callout Badges */}
-                        <div className="absolute top-3 right-0 rounded-[10px] border border-border bg-surface/95 px-4 py-2.5 text-foreground shadow-[0_10px_28px_-8px_rgba(0,0,0,0.35)] sm:top-5 sm:right-2">
-                          <p className="text-[11px] font-medium text-muted-foreground">
-                            {slide.topCallout.label}
-                          </p>
-                          <p className="text-sm font-bold text-primary">
-                            {slide.topCallout.value}
-                          </p>
-                        </div>
-
-                        <div className="absolute bottom-3 left-0 rounded-[10px] border border-border bg-surface/95 px-4 py-2.5 text-foreground shadow-[0_10px_28px_-8px_rgba(0,0,0,0.35)] sm:bottom-5 sm:left-2">
-                          <p className="text-[11px] font-medium text-muted-foreground">
-                            {slide.bottomCallout.label}
-                          </p>
-                          <p className="text-sm font-bold text-foreground">
-                            {slide.bottomCallout.value}
-                          </p>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -300,7 +319,7 @@ export function HeroSection() {
           type="button"
           aria-label="Slide sebelumnya"
           onClick={() => goTo(activeIndex - 1)}
-          className="absolute bottom-4 left-4 z-10 flex size-9 items-center justify-center rounded-[10px] border border-surface/25 bg-navy-deep/80 text-surface backdrop-blur-xs transition-all hover:border-surface/60 hover:bg-surface hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface sm:bottom-auto sm:top-1/2 sm:left-4 sm:size-10 sm:-translate-y-1/2"
+          className="absolute top-26 left-4 z-10 flex size-9 items-center justify-center rounded-[10px] border border-surface/25 bg-navy-deep/85 text-surface backdrop-blur-xs transition-all duration-200 hover:border-gold/70 hover:bg-surface hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:top-1/2 sm:left-4 sm:size-10 sm:-translate-y-1/2"
         >
           <ChevronLeft className="size-5" />
         </button>
@@ -309,16 +328,16 @@ export function HeroSection() {
           type="button"
           aria-label="Slide berikutnya"
           onClick={() => goTo(activeIndex + 1)}
-          className="absolute right-4 bottom-4 z-10 flex size-9 items-center justify-center rounded-[10px] border border-surface/25 bg-navy-deep/80 text-surface backdrop-blur-xs transition-all hover:border-surface/60 hover:bg-surface hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface sm:right-4 sm:bottom-auto sm:top-1/2 sm:size-10 sm:-translate-y-1/2"
+          className="absolute top-26 right-4 z-10 flex size-9 items-center justify-center rounded-[10px] border border-surface/25 bg-navy-deep/85 text-surface backdrop-blur-xs transition-all duration-200 hover:border-gold/70 hover:bg-surface hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:top-1/2 sm:right-4 sm:size-10 sm:-translate-y-1/2"
         >
           <ChevronRight className="size-5" />
         </button>
 
-        {/* Bottom Pagination Dots */}
+        {/* Bottom Pagination Dots with Live Autoplay Progress Bar */}
         <div
           role="tablist"
           aria-label="Pilih slide hero"
-          className="absolute bottom-5.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 sm:bottom-6"
+          className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 sm:bottom-6"
         >
           {HERO_SLIDES.map((slide, idx) => {
             const isActive = idx === activeIndex;
@@ -331,12 +350,19 @@ export function HeroSection() {
                 aria-label={`Slide ${idx + 1}: ${slide.navLabel}`}
                 onClick={() => goTo(idx)}
                 className={cn(
-                  "h-2.5 rounded-[10px] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface",
+                  "relative h-2.5 overflow-hidden rounded-[10px] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
                   isActive
-                    ? "w-8 bg-surface shadow-xs"
+                    ? "w-12 bg-surface/25 shadow-xs"
                     : "w-2.5 bg-surface/35 hover:bg-surface/65"
                 )}
-              />
+              >
+                {isActive ? (
+                  <span
+                    key={`progress-${activeIndex}`}
+                    className="animate-hero-progress block h-full w-full rounded-[10px] bg-gold"
+                  />
+                ) : null}
+              </button>
             );
           })}
         </div>

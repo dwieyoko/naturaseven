@@ -1,20 +1,21 @@
 import { ArrowUpRight, Check, Handshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/reveal";
 import { PARTNERSHIP_PACKAGES, formatRupiah } from "@/data/natura-seven";
 import { TrackedNextLink } from "@/components/tracked-link";
 
 export function PartnershipPreviewSection() {
   return (
-    <section id="kemitraan-preview" className="py-20 sm:py-24">
+    <section id="kemitraan-preview" className="scroll-mt-24 py-18 sm:py-24">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <Badge variant="mint" className="mb-4">
               <Handshake data-icon="inline-start" />
               Program Kemitraan Resmi
             </Badge>
-            <h2 className="text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">
+            <h2 className="font-display text-[clamp(1.75rem,2.7vw,2.5rem)] leading-[1.14] text-foreground">
               Tertarik Memasarkan Channa Seven?
             </h2>
             <p className="mt-3 max-w-[50ch] text-base leading-relaxed text-muted-foreground">
@@ -41,16 +42,16 @@ export function PartnershipPreviewSection() {
                 <ArrowUpRight data-icon="inline-end" />
               </Button>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+          <Reveal delayMs={90} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
             {PARTNERSHIP_PACKAGES.map((pkg) => (
               <div
                 key={pkg.id}
                 className={
                   pkg.featured
-                    ? "flex flex-col justify-between rounded-[10px] border border-navy-royal/45 bg-navy-stage p-6 text-surface shadow-[0_16px_38px_-14px_rgba(11,21,40,0.45)]"
-                    : "flex flex-col justify-between rounded-[10px] border border-border bg-surface p-6 shadow-[0_4px_18px_-8px_rgba(11,21,40,0.1)]"
+                    ? "flex flex-col justify-between rounded-[10px] border border-gold/30 bg-navy-stage p-6 text-surface shadow-[0_16px_38px_-14px_rgba(7,16,32,0.45)]"
+                    : "flex flex-col justify-between rounded-[10px] border border-border bg-surface p-6 shadow-[0_4px_18px_-8px_rgba(7,16,32,0.1)]"
                 }
               >
                 <div>
@@ -68,7 +69,7 @@ export function PartnershipPreviewSection() {
                       variant={pkg.featured ? "outline" : "secondary"}
                       className={
                         pkg.featured
-                          ? "border-surface/25 bg-surface/10 text-ice"
+                          ? "border-gold/40 bg-gold/10 text-gold"
                           : ""
                       }
                     >
@@ -124,7 +125,7 @@ export function PartnershipPreviewSection() {
                 </ul>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

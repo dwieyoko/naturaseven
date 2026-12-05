@@ -7,23 +7,24 @@ import {
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/reveal";
 import { SITE_CONFIG, TRUST_PILLARS } from "@/data/natura-seven";
 
 const PILLAR_ICONS = [ShieldCheck, Building2, Stamp] as const;
 
 export function TrustTestimonialsSection() {
   return (
-    <section id="testimoni" className="py-20 sm:py-24">
+    <section id="testimoni" className="scroll-mt-24 py-18 sm:py-24">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           {/* Verified Trust Pillars */}
-          <div className="flex flex-col gap-5 lg:col-span-5">
+          <Reveal className="flex flex-col gap-5 lg:col-span-5">
             <div>
               <Badge variant="mint" className="mb-3">
                 <PlayCircle data-icon="inline-start" />
                 Testimoni Video Resmi
               </Badge>
-              <h2 className="text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">
+              <h2 className="font-display text-[clamp(1.75rem,2.7vw,2.5rem)] leading-[1.14] text-foreground">
                 Pengalaman Nyata &amp; Legalitas Terverifikasi
               </h2>
               <p className="mt-3 text-base leading-relaxed text-muted-foreground">
@@ -56,11 +57,11 @@ export function TrustTestimonialsSection() {
                 );
               })}
             </div>
-          </div>
+          </Reveal>
 
           {/* Authentic YouTube Video Embed */}
-          <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-[10px] border border-navy-royal/45 bg-navy-stage text-surface shadow-[0_18px_42px_-16px_rgba(11,21,40,0.45)]">
+          <Reveal delayMs={100} className="lg:col-span-7">
+            <div className="overflow-hidden rounded-[10px] border border-navy-royal/45 bg-navy-stage text-surface shadow-[0_18px_42px_-16px_rgba(7,16,32,0.45)]">
               <div className="aspect-video w-full bg-navy-deep">
                 <iframe
                   src={SITE_CONFIG.testimonialVideo.embedUrl}
@@ -91,7 +92,7 @@ export function TrustTestimonialsSection() {
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

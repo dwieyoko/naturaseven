@@ -72,11 +72,11 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
           href="/"
           className="flex items-center gap-2 shrink-0 rounded-[10px] py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface"
         >
-          <span className="flex size-8 items-center justify-center rounded-[10px] border border-surface/20 bg-surface/10 text-ice">
+          <span className="flex size-8 items-center justify-center rounded-[10px] border border-gold/30 bg-surface/10 text-gold">
             <Leaf className="size-4" />
           </span>
-          <span className="text-lg font-extrabold tracking-tight text-surface">
-            natura <span className="text-powder">seven.</span>
+          <span className="text-lg font-bold tracking-tight text-surface">
+            natura <span className="text-gold">seven.</span>
           </span>
         </Link>
 
@@ -167,8 +167,8 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
               className="w-[86vw] max-w-sm border-surface/15 bg-navy-deep p-0 text-surface"
             >
               <SheetHeader className="border-b border-surface/15 px-6 py-5 text-left">
-                <SheetTitle className="text-lg font-extrabold tracking-tight text-surface">
-                  natura <span className="text-powder">seven.</span>
+                <SheetTitle className="text-lg font-bold tracking-tight text-surface">
+                  natura <span className="text-gold">seven.</span>
                 </SheetTitle>
                 <SheetDescription className="flex items-center gap-1.5 text-xs text-ice/80">
                   <ShieldCheck className="size-3.5 text-powder" />

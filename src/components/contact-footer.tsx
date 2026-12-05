@@ -29,11 +29,11 @@ export function ContactFooter() {
           {/* Brand Summary */}
           <div className="flex flex-col gap-4 lg:col-span-5">
             <div className="flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-[10px] border border-surface/20 bg-surface/10 text-ice">
+              <span className="flex size-9 items-center justify-center rounded-[10px] border border-gold/30 bg-surface/10 text-gold">
                 <Leaf className="size-4.5" />
               </span>
-              <span className="text-xl font-extrabold tracking-tight text-surface">
-                natura <span className="text-powder">seven.</span>
+              <span className="text-xl font-bold tracking-tight text-surface">
+                natura <span className="text-gold">seven.</span>
               </span>
             </div>
 

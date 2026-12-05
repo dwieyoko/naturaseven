@@ -4,24 +4,30 @@ import { CheckCircle2, FileCheck2, FlaskConical, Package } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { Reveal } from "@/components/reveal";
 import { MAIN_BENEFITS, SITE_CONFIG } from "@/data/natura-seven";
 
 export function ProductCompositionSection() {
   return (
-    <section id="komposisi" className="bg-secondary/50 py-20 sm:py-28">
+    <section
+      id="komposisi"
+      className="scroll-mt-24 bg-secondary/45 py-18 sm:py-24"
+    >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-sm font-bold text-primary">
-            Komposisi &amp; Rincian Produk
-          </p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">
-            Detail Manfaat, Zat Aktif, dan Legalitas
-          </h2>
-          <p className="mt-3 text-base text-muted-foreground">
-            Semua informasi produk disajikan sesuai keterangan resmi Channa
-            Seven dari {SITE_CONFIG.company}.
-          </p>
-        </div>
+        <Reveal>
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-primary">
+              Komposisi &amp; Rincian Produk
+            </p>
+            <h2 className="font-display mt-2 text-[clamp(1.75rem,2.7vw,2.5rem)] leading-[1.14] text-foreground">
+              Detail Manfaat, Zat Aktif, dan Legalitas
+            </h2>
+            <p className="mt-3 text-base text-muted-foreground">
+              Semua informasi produk disajikan sesuai keterangan resmi Channa
+              Seven dari {SITE_CONFIG.company}.
+            </p>
+          </div>
+        </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Structured Spec Ledger */}

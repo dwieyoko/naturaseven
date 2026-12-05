@@ -42,12 +42,14 @@ export function BeritaCatalog() {
   }, [activeCategory, query]);
 
   return (
-    <section id="artikel" className="py-16 sm:py-20">
+    <section id="artikel" className="scroll-mt-24 py-16 sm:py-20">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-sm font-bold text-primary">Artikel &amp; Studi</p>
-            <h2 className="mt-1.5 text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-primary">
+              Artikel &amp; Studi
+            </p>
+            <h2 className="font-display mt-1.5 text-[clamp(1.75rem,2.7vw,2.5rem)] leading-[1.14] text-foreground">
               Berita Terbaru
             </h2>
             <p className="mt-2 text-base text-muted-foreground">

@@ -24,12 +24,14 @@ export function ProductCatalogView() {
   const [filter, setFilter] = React.useState<(typeof FILTERS)[number]>("Semua");
 
   return (
-    <section id="katalog" className="py-14 sm:py-20">
+    <section id="katalog" className="scroll-mt-24 py-14 sm:py-20">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-bold text-primary">Pilihan Kami</p>
-            <h2 className="mt-1.5 text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-primary">
+              Pilihan Kami
+            </p>
+            <h2 className="font-display mt-1.5 text-[clamp(1.75rem,2.7vw,2.5rem)] leading-[1.14] text-foreground">
               Produk Kami
             </h2>
             <p className="mt-2 text-base text-muted-foreground">
@@ -68,11 +70,11 @@ export function ProductCatalogView() {
               <div className="mb-4 flex w-full items-center justify-between">
                 <Badge
                   variant="outline"
-                  className="border-surface/25 bg-surface/10 text-ice"
+                  className="border-gold/40 bg-gold/10 text-gold"
                 >
                   Unggulan · Herbal
                 </Badge>
-                <span className="text-xs font-bold text-powder">
+                <span className="text-xs font-bold text-gold">
                   {SITE_CONFIG.legal.izinEdar}
                 </span>
               </div>

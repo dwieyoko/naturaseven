@@ -54,7 +54,7 @@ export function PeluangUsahaView({
         {/* Hero Header */}
         <section className="pt-4 pb-10 sm:pt-6 sm:pb-14">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[10px] border border-navy-royal/45 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_20px_50px_-18px_rgba(11,21,40,0.5)]">
+            <div className="rounded-[10px] border border-gold/25 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_24px_54px_-18px_rgba(7,16,32,0.52)]">
               <nav
                 aria-label="Breadcrumb"
                 className="mb-6 flex items-center gap-2 text-xs font-medium text-ice/80"
@@ -75,14 +75,15 @@ export function PeluangUsahaView({
                 <div className="lg:col-span-7">
                   <Badge
                     variant="outline"
-                    className="mb-4 border-surface/25 bg-surface/10 text-ice"
+                    className="mb-4 border-gold/40 bg-gold/10 text-gold"
                   >
-                    <ShieldCheck className="text-powder" data-icon="inline-start" />
+                    <ShieldCheck className="text-gold" data-icon="inline-start" />
                     Bergabung Bersama {SITE_CONFIG.brand}
                   </Badge>
 
-                  <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-surface sm:text-5xl lg:text-[54px]">
-                    Peluang Usaha &amp; Keuntungan Mitra
+                  <h1 className="font-display text-[clamp(2.125rem,4vw,3.375rem)] leading-[1.08] text-surface">
+                    Peluang Usaha &amp;{" "}
+                    <span className="italic text-gold">Keuntungan Mitra</span>
                   </h1>
 
                   <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ice/85 sm:text-lg">
@@ -182,10 +183,10 @@ export function PeluangUsahaView({
         <section className="py-12 sm:py-16">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold text-primary">
+              <p className="text-xs font-bold uppercase tracking-wider text-primary">
                 Materi &amp; Panduan
               </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">
+              <h2 className="font-display mt-2 text-[clamp(1.75rem,2.7vw,2.5rem)] leading-[1.14] text-foreground">
                 Siapkan Diri Anda Sebelum Bergabung
               </h2>
               <p className="mt-3 text-base text-muted-foreground">
@@ -292,11 +293,16 @@ export function PeluangUsahaView({
         </section>
 
         {/* Paket Bergabung */}
-        <section id="paket-kemitraan" className="bg-secondary/50 py-16 sm:py-24">
+        <section
+          id="paket-kemitraan"
+          className="scroll-mt-24 bg-secondary/45 py-16 sm:py-24"
+        >
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold text-primary">Paket Bergabung</p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                Paket Bergabung
+              </p>
+              <h2 className="font-display mt-2 text-[clamp(1.75rem,2.7vw,2.5rem)] leading-[1.14] text-foreground">
                 Pilih Sesuai Kemampuan
               </h2>
               <p className="mt-3 text-base text-muted-foreground">
@@ -311,13 +317,20 @@ export function PeluangUsahaView({
                   key={pkg.id}
                   className={
                     pkg.featured
-                      ? "border-navy-royal/45 bg-navy-stage text-surface shadow-[0_18px_44px_-14px_rgba(11,21,40,0.48)]"
+                      ? "border-gold/30 bg-navy-stage text-surface shadow-[0_20px_48px_-14px_rgba(7,16,32,0.52)]"
                       : "bg-surface"
                   }
                 >
                   <CardHeader className="pb-2">
                     <div className="flex items-center justify-between gap-2">
-                      <Badge variant={pkg.featured ? "surface" : "secondary"}>
+                      <Badge
+                        variant={pkg.featured ? "outline" : "secondary"}
+                        className={
+                          pkg.featured
+                            ? "border-gold/40 bg-gold/10 text-gold"
+                            : ""
+                        }
+                      >
                         {pkg.featured ? (
                           <Crown data-icon="inline-start" />
                         ) : (
@@ -326,7 +339,7 @@ export function PeluangUsahaView({
                         {pkg.tierLabel} · {pkg.unitLabel}
                       </Badge>
                       {pkg.featured && (
-                        <span className="text-xs font-bold text-primary-foreground/95">
+                        <span className="text-xs font-bold text-gold">
                           Terpopuler
                         </span>
                       )}
@@ -456,11 +469,13 @@ export function PeluangUsahaView({
         </section>
 
         {/* Papan Peringkat Mitra Terbaik */}
-        <section id="papan-peringkat" className="py-16 sm:py-24">
+        <section id="papan-peringkat" className="scroll-mt-24 py-16 sm:py-24">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-8">
-              <p className="text-sm font-bold text-primary">Papan Peringkat</p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                Papan Peringkat
+              </p>
+              <h2 className="font-display mt-2 text-[clamp(1.75rem,2.7vw,2.5rem)] leading-[1.14] text-foreground">
                 Mitra Terbaik
               </h2>
               <p className="mt-3 text-base text-muted-foreground">
@@ -477,8 +492,10 @@ export function PeluangUsahaView({
         <section className="py-16 sm:py-20">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold text-primary">Cara Bergabung</p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                Cara Bergabung
+              </p>
+              <h2 className="font-display mt-2 text-[clamp(1.75rem,2.7vw,2.5rem)] leading-[1.14] text-foreground">
                 3 Langkah Mudah Jadi Mitra
               </h2>
             </div>

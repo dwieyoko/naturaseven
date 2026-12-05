@@ -3,6 +3,7 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ProductInfoDialog } from "@/components/product-info-dialog";
+import { Reveal } from "@/components/reveal";
 import { TrackedAnchor } from "@/components/tracked-link";
 import { SITE_CONFIG, WHATSAPP_PURCHASE_URL } from "@/data/natura-seven";
 
@@ -10,12 +11,12 @@ export function EditorialProductSection() {
   return (
     <section
       id="mengenal-produk"
-      className="bg-navy-stage py-20 text-surface sm:py-28"
+      className="scroll-mt-24 bg-navy-stage py-20 text-surface sm:py-24"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Editorial Studio Photography */}
-          <div className="lg:col-span-6">
+          <Reveal className="lg:col-span-6">
             <div className="overflow-hidden rounded-[10px] border border-surface/20 bg-navy-deep shadow-[0_20px_48px_-14px_rgba(0,0,0,0.45)]">
               <div className="relative aspect-[4/4.2] w-full">
                 <Image
@@ -30,24 +31,26 @@ export function EditorialProductSection() {
                 <span className="text-sm font-bold text-surface">
                   {SITE_CONFIG.product.name}
                 </span>
-                <span className="rounded-[10px] border border-surface/20 bg-surface/10 px-3 py-1 text-xs font-semibold text-ice">
+                <span className="rounded-[10px] border border-gold/30 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
                   {SITE_CONFIG.legal.izinEdar}
                 </span>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Editorial Product Narrative */}
-          <div className="flex flex-col items-start lg:col-span-6">
+          <Reveal delayMs={100} className="flex flex-col items-start lg:col-span-6">
             <Badge
               variant="outline"
-              className="border-surface/25 bg-surface/10 text-ice"
+              className="border-gold/35 bg-gold/10 text-gold"
             >
               Tentang Channa Seven
             </Badge>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.02em] text-surface sm:text-4xl lg:text-[42px] lg:leading-[1.15]">
-              Formulasi Ekstrak Ikan Gabus untuk Regenerasi Sel dan Daya Tahan Tubuh
+            <h2 className="font-display mt-4 text-[clamp(1.75rem,2.8vw,2.625rem)] leading-[1.12] text-surface">
+              Formulasi Ekstrak Ikan Gabus untuk{" "}
+              <span className="italic text-gold">Regenerasi Sel</span> dan Daya
+              Tahan Tubuh
             </h2>
 
             <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-ice/85">
@@ -109,7 +112,7 @@ export function EditorialProductSection() {
                 triggerClassName="border-surface/35 bg-transparent text-surface hover:border-surface hover:bg-surface/10 hover:text-surface"
               />
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
