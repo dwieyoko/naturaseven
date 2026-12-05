@@ -73,11 +73,10 @@ const HERO_SLIDES: readonly HeroSlide[] = [
   },
 ] as const;
 
-const SLIDE_INTERVAL_MS = 5000;
+const SLIDE_INTERVAL_MS = 4500;
 
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = React.useState(0);
-  const [isPaused, setIsPaused] = React.useState(false);
   const touchStartX = React.useRef<number | null>(null);
 
   const slideCount = HERO_SLIDES.length;
@@ -90,18 +89,11 @@ export function HeroSection() {
   );
 
   React.useEffect(() => {
-    if (isPaused) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % slideCount);
     }, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [activeIndex, isPaused, slideCount]);
+  }, [activeIndex, slideCount]);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -118,34 +110,30 @@ export function HeroSection() {
   };
 
   return (
-    <section id="beranda" className="pt-4 pb-8 sm:pt-6 sm:pb-12">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <section id="beranda" className="w-full">
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Sorotan produk Channa Seven"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="relative w-full overflow-hidden border-b border-navy-royal/45 bg-navy-stage text-surface shadow-[0_20px_50px_-18px_rgba(11,21,40,0.45)]"
+      >
+        {/* Horizontal Sliding Track */}
         <div
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Sorotan produk Channa Seven"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onFocusCapture={() => setIsPaused(true)}
-          onBlurCapture={() => setIsPaused(false)}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          className="relative overflow-hidden rounded-[10px] border border-navy-royal/45 bg-navy-stage text-surface shadow-[0_20px_50px_-18px_rgba(11,21,40,0.55)]"
+          data-testid="hero-slider-track"
+          className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{ transform: `translateX(-${activeIndex * 100}%)` }}
         >
-          {/* Horizontal Sliding Track */}
-          <div
-            data-testid="hero-slider-track"
-            className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-            style={{ transform: `translateX(-${activeIndex * 100}%)` }}
-          >
-            {HERO_SLIDES.map((slide, idx) => {
-              const HeadingTag = idx === 0 ? "h1" : "h2";
-              return (
-                <div
-                  key={slide.id}
-                  aria-hidden={idx !== activeIndex}
-                  className="w-full shrink-0 px-6 pt-8 pb-20 sm:px-16 sm:pt-12 sm:pb-18 lg:px-20 lg:pt-14 lg:pb-18"
-                >
+          {HERO_SLIDES.map((slide, idx) => {
+            const HeadingTag = idx === 0 ? "h1" : "h2";
+            return (
+              <div
+                key={slide.id}
+                aria-hidden={idx !== activeIndex}
+                className="w-full shrink-0"
+              >
+                <div className="mx-auto max-w-[1280px] px-6 pt-8 pb-20 sm:px-14 sm:pt-12 sm:pb-16 lg:px-16 lg:pt-14 lg:pb-18">
                   <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
                     {/* Left Copy & Conversion Controls */}
                     <div className="flex flex-col items-start lg:col-span-7">
@@ -295,55 +283,55 @@ export function HeroSection() {
                     </div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
+        </div>
 
-          {/* Standard Left & Right Arrow Controls */}
-          <button
-            type="button"
-            aria-label="Slide sebelumnya"
-            onClick={() => goTo(activeIndex - 1)}
-            className="absolute bottom-4 left-4 z-10 flex size-9 items-center justify-center rounded-[10px] border border-surface/25 bg-navy-deep/80 text-surface backdrop-blur-xs transition-all hover:border-surface/60 hover:bg-surface hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface sm:bottom-auto sm:top-1/2 sm:left-4 sm:size-10 sm:-translate-y-1/2"
-          >
-            <ChevronLeft className="size-5" />
-          </button>
+        {/* Optional Left & Right Arrow Controls */}
+        <button
+          type="button"
+          aria-label="Slide sebelumnya"
+          onClick={() => goTo(activeIndex - 1)}
+          className="absolute bottom-4 left-4 z-10 flex size-9 items-center justify-center rounded-[10px] border border-surface/25 bg-navy-deep/80 text-surface backdrop-blur-xs transition-all hover:border-surface/60 hover:bg-surface hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface sm:bottom-auto sm:top-1/2 sm:left-4 sm:size-10 sm:-translate-y-1/2"
+        >
+          <ChevronLeft className="size-5" />
+        </button>
 
-          <button
-            type="button"
-            aria-label="Slide berikutnya"
-            onClick={() => goTo(activeIndex + 1)}
-            className="absolute right-4 bottom-4 z-10 flex size-9 items-center justify-center rounded-[10px] border border-surface/25 bg-navy-deep/80 text-surface backdrop-blur-xs transition-all hover:border-surface/60 hover:bg-surface hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface sm:right-4 sm:bottom-auto sm:top-1/2 sm:size-10 sm:-translate-y-1/2"
-          >
-            <ChevronRight className="size-5" />
-          </button>
+        <button
+          type="button"
+          aria-label="Slide berikutnya"
+          onClick={() => goTo(activeIndex + 1)}
+          className="absolute right-4 bottom-4 z-10 flex size-9 items-center justify-center rounded-[10px] border border-surface/25 bg-navy-deep/80 text-surface backdrop-blur-xs transition-all hover:border-surface/60 hover:bg-surface hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface sm:right-4 sm:bottom-auto sm:top-1/2 sm:size-10 sm:-translate-y-1/2"
+        >
+          <ChevronRight className="size-5" />
+        </button>
 
-          {/* Standard Bottom Pagination Dots */}
-          <div
-            role="tablist"
-            aria-label="Pilih slide hero"
-            className="absolute bottom-5.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 sm:bottom-6"
-          >
-            {HERO_SLIDES.map((slide, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Slide ${idx + 1}: ${slide.navLabel}`}
-                  onClick={() => goTo(idx)}
-                  className={cn(
-                    "h-2.5 rounded-[10px] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface",
-                    isActive
-                      ? "w-8 bg-surface shadow-xs"
-                      : "w-2.5 bg-surface/35 hover:bg-surface/65"
-                  )}
-                />
-              );
-            })}
-          </div>
+        {/* Bottom Pagination Dots */}
+        <div
+          role="tablist"
+          aria-label="Pilih slide hero"
+          className="absolute bottom-5.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 sm:bottom-6"
+        >
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={slide.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Slide ${idx + 1}: ${slide.navLabel}`}
+                onClick={() => goTo(idx)}
+                className={cn(
+                  "h-2.5 rounded-[10px] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface",
+                  isActive
+                    ? "w-8 bg-surface shadow-xs"
+                    : "w-2.5 bg-surface/35 hover:bg-surface/65"
+                )}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

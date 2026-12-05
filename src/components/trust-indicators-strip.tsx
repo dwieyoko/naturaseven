@@ -28,7 +28,7 @@ export function TrustIndicatorsStrip() {
   return (
     <section
       aria-label="Indikator kepercayaan produk"
-      className="py-4 sm:py-6"
+      className="pt-8 pb-4 sm:pt-10 sm:pb-6"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
