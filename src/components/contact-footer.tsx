@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { TrackedAnchor } from "@/components/tracked-link";
 import {
   SITE_CONFIG,
   WHATSAPP_CONSULT_URL,
@@ -58,7 +59,10 @@ export function ContactFooter() {
                 variant="surface"
                 size="default"
                 render={
-                  <a
+                  <TrackedAnchor
+                    eventName="whatsapp_click"
+                    eventLocation="footer_buy"
+                    eventLabel="Beli via WhatsApp"
                     href={WHATSAPP_PURCHASE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -73,7 +77,10 @@ export function ContactFooter() {
                 size="default"
                 className="border-surface/30 bg-transparent text-surface hover:border-surface hover:bg-surface/10 hover:text-surface"
                 render={
-                  <a
+                  <TrackedAnchor
+                    eventName="whatsapp_click"
+                    eventLocation="footer_consult"
+                    eventLabel="Konsultasi"
                     href={WHATSAPP_CONSULT_URL}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -119,14 +126,17 @@ export function ContactFooter() {
               >
                 Tentang
               </Link>
-              <a
+              <TrackedAnchor
+                eventName="partnership_click"
+                eventLocation="footer_portal_mitra"
+                eventLabel="Masuk Portal Mitra"
                 href={SITE_CONFIG.links.partnerPortal}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-fit hover:text-surface transition-colors"
               >
                 Masuk Portal Mitra
-              </a>
+              </TrackedAnchor>
             </nav>
           </div>
 

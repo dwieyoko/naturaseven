@@ -4,6 +4,7 @@ import * as React from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 import { WHATSAPP_CONSULT_URL } from "@/data/natura-seven";
+import { trackConversionEvent } from "@/lib/analytics";
 import { cn } from "cn";
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -63,6 +64,12 @@ export function FloatingActions() {
         aria-label="Chat via WhatsApp"
         title="Chat via WhatsApp"
         data-testid="floating-whatsapp"
+        onClick={() =>
+          trackConversionEvent("whatsapp_click", {
+            location: "floating_wa",
+            label: "Floating WhatsApp Button",
+          })
+        }
         className={cn(
           "fixed left-4 z-40 flex size-12 items-center justify-center rounded-[10px] border border-surface/25 bg-[#1FA855] text-white shadow-[0_12px_28px_-6px_rgba(11,21,40,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#199148] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:left-6",
           bottomOffsetClass

@@ -8,6 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { TrackedAnchor } from "@/components/tracked-link";
 import {
   PRODUCT_FAQS,
   SITE_CONFIG,
@@ -55,7 +56,10 @@ export function FaqSection({
             size="default"
             className="shrink-0"
             render={
-              <a
+              <TrackedAnchor
+                eventName="whatsapp_click"
+                eventLocation={`${id}_button`}
+                eventLabel="Tanya via WhatsApp"
                 href={buildWhatsAppUrl(waPrompt)}
                 target="_blank"
                 rel="noopener noreferrer"

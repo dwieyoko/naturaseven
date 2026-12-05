@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { ArrowUpRight, Check, Handshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PARTNERSHIP_PACKAGES, formatRupiah } from "@/data/natura-seven";
+import { TrackedNextLink } from "@/components/tracked-link";
 
 export function PartnershipPreviewSection() {
   return (
@@ -28,7 +28,14 @@ export function PartnershipPreviewSection() {
                 variant="outline"
                 size="lg"
                 className="bg-surface"
-                render={<Link href="/peringkat" />}
+                render={
+                  <TrackedNextLink
+                    eventName="partnership_click"
+                    eventLocation="home_partnership_preview"
+                    eventLabel="Lihat Peluang Usaha"
+                    href="/peringkat"
+                  />
+                }
               >
                 Lihat Peluang Usaha
                 <ArrowUpRight data-icon="inline-end" />

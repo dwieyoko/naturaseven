@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { FloatingActions } from "@/components/floating-actions";
-import { SITE_CONFIG } from "@/data/natura-seven";
+import { SITE_CONFIG, SITE_ORIGIN } from "@/data/natura-seven";
 
 const nunito = Nunito({
   variable: "--font-nunito",
@@ -13,7 +14,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://naturaseven.com"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: `${SITE_CONFIG.product.shortName} — Minyak Ikan Gabus Kaya Albumin & Omega-3 | ${SITE_CONFIG.brand}`,
     template: `%s | ${SITE_CONFIG.brand}`,
@@ -45,9 +46,22 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+
   return (
     <html lang="id" className={`${nunito.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        {gaId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', ${JSON.stringify(gaId)});`}
+            </Script>
+          </>
+        ) : null}
         <TooltipProvider delay={150}>
           {children}
           <FloatingActions />

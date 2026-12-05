@@ -28,6 +28,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { TrackedAnchor } from "@/components/tracked-link";
 import {
   PARTNERSHIP_FAQS,
   PARTNERSHIP_PACKAGES,
@@ -98,7 +99,10 @@ export function PeluangUsahaView({
                       variant="surface"
                       size="lg"
                       render={
-                        <a
+                        <TrackedAnchor
+                          eventName="partnership_click"
+                          eventLocation="peluang_hero_register"
+                          eventLabel="Daftar Sekarang"
                           href={SITE_CONFIG.links.partnerPortal}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -113,7 +117,10 @@ export function PeluangUsahaView({
                       size="lg"
                       className="border-surface/35 bg-transparent text-surface hover:border-surface hover:bg-surface/10 hover:text-surface"
                       render={
-                        <a
+                        <TrackedAnchor
+                          eventName="whatsapp_click"
+                          eventLocation="peluang_hero_consult"
+                          eventLabel="Tanya Dulu"
                           href={consultWaUrl}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -399,7 +406,10 @@ export function PeluangUsahaView({
                       size="lg"
                       className="w-full sm:flex-1"
                       render={
-                        <a
+                        <TrackedAnchor
+                          eventName="whatsapp_click"
+                          eventLocation={`peluang_pkg_${pkg.id}`}
+                          eventLabel={pkg.ctaLabel}
                           href={buildWhatsAppUrl(pkg.waMessage)}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -418,7 +428,10 @@ export function PeluangUsahaView({
                           : "w-full sm:w-auto bg-surface"
                       }
                       render={
-                        <a
+                        <TrackedAnchor
+                          eventName="partnership_click"
+                          eventLocation={`peluang_pkg_${pkg.id}_portal`}
+                          eventLabel="Portal Mitra"
                           href={SITE_CONFIG.links.partnerPortal}
                           target="_blank"
                           rel="noopener noreferrer"

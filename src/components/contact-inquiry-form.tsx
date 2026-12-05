@@ -11,6 +11,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/natura-seven";
+import { trackConversionEvent } from "@/lib/analytics";
 
 export function ContactInquiryForm() {
   const [name, setName] = React.useState("");
@@ -19,6 +20,10 @@ export function ContactInquiryForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    trackConversionEvent("whatsapp_click", {
+      location: "tentang_inquiry_form",
+      label: "Kirim Pesan via WhatsApp",
+    });
     const lines = [
       "Halo Tim Natura Seven,",
       name.trim() ? `Nama: ${name.trim()}` : null,

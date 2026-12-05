@@ -25,6 +25,7 @@ import {
   WHATSAPP_PURCHASE_URL,
   formatRupiah,
 } from "@/data/natura-seven";
+import { trackConversionEvent } from "@/lib/analytics";
 import type { VariantProps } from "class-variance-authority";
 
 interface ProductInfoDialogProps {
@@ -42,8 +43,18 @@ export function ProductInfoDialog({
 }: ProductInfoDialogProps) {
   const [open, setOpen] = React.useState(false);
 
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (nextOpen) {
+      trackConversionEvent("product_info_open", {
+        location: "product_info_dialog",
+        label: triggerLabel,
+      });
+    }
+  };
+
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger
         render={
           <Button
@@ -139,6 +150,12 @@ export function ProductInfoDialog({
                 href={WHATSAPP_PURCHASE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackConversionEvent("whatsapp_click", {
+                    location: "product_info_dialog",
+                    label: "Beli via WhatsApp",
+                  })
+                }
               />
             }
           >

@@ -3,6 +3,7 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ProductInfoDialog } from "@/components/product-info-dialog";
+import { TrackedAnchor } from "@/components/tracked-link";
 import { SITE_CONFIG, WHATSAPP_PURCHASE_URL } from "@/data/natura-seven";
 
 export function EditorialProductSection() {
@@ -88,7 +89,10 @@ export function EditorialProductSection() {
                 variant="surface"
                 size="lg"
                 render={
-                  <a
+                  <TrackedAnchor
+                    eventName="whatsapp_click"
+                    eventLocation="editorial_product_cta"
+                    eventLabel="Beli via WhatsApp"
                     href={WHATSAPP_PURCHASE_URL}
                     target="_blank"
                     rel="noopener noreferrer"

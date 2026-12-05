@@ -21,6 +21,7 @@ import {
   WHATSAPP_PURCHASE_URL,
   formatRupiah,
 } from "@/data/natura-seven";
+import { trackConversionEvent } from "@/lib/analytics";
 import { cn } from "cn";
 
 interface HeroSlide {
@@ -204,6 +205,12 @@ export function HeroSection() {
                               href={WHATSAPP_PURCHASE_URL}
                               target="_blank"
                               rel="noopener noreferrer"
+                              onClick={() =>
+                                trackConversionEvent("whatsapp_click", {
+                                  location: `hero_slide_${idx + 1}`,
+                                  label: slide.navLabel,
+                                })
+                              }
                             />
                           }
                         >

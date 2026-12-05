@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { TrackedAnchor } from "@/components/tracked-link";
 import {
   NUTRIENT_HIGHLIGHTS,
   SITE_CONFIG,
@@ -125,7 +126,10 @@ export function NutritionBentoSection() {
                 size="lg"
                 className="w-full"
                 render={
-                  <a
+                  <TrackedAnchor
+                    eventName="whatsapp_click"
+                    eventLocation="nutrition_bento_cta"
+                    eventLabel="Beli via WhatsApp"
                     href={WHATSAPP_PURCHASE_URL}
                     target="_blank"
                     rel="noopener noreferrer"

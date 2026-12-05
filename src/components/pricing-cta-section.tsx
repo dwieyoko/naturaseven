@@ -4,6 +4,7 @@ import { ArrowUpRight, CheckCircle2, MessageCircle, ShieldCheck } from "lucide-r
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { TrackedAnchor } from "@/components/tracked-link";
 import {
   SITE_CONFIG,
   WHATSAPP_CONSULT_URL,
@@ -104,7 +105,10 @@ export function PricingCtaSection() {
                   size="lg"
                   className="w-full sm:w-auto"
                   render={
-                    <a
+                    <TrackedAnchor
+                      eventName="whatsapp_click"
+                      eventLocation="pricing_buy"
+                      eventLabel="Beli via WhatsApp"
                       href={WHATSAPP_PURCHASE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -120,7 +124,10 @@ export function PricingCtaSection() {
                   size="lg"
                   className="w-full border-surface/35 bg-transparent text-surface hover:border-surface hover:bg-surface/10 hover:text-surface sm:w-auto"
                   render={
-                    <a
+                    <TrackedAnchor
+                      eventName="whatsapp_click"
+                      eventLocation="pricing_consult"
+                      eventLabel="Konsultasi Produk"
                       href={WHATSAPP_CONSULT_URL}
                       target="_blank"
                       rel="noopener noreferrer"

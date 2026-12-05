@@ -25,6 +25,7 @@ import {
   SITE_CONFIG,
   WHATSAPP_PURCHASE_URL,
 } from "@/data/natura-seven";
+import { trackConversionEvent } from "@/lib/analytics";
 import { cn } from "cn";
 
 export type AppNavPath =
@@ -113,6 +114,12 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
                 href={SITE_CONFIG.links.partnerPortal}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackConversionEvent("partnership_click", {
+                    location: "header_portal_mitra",
+                    label: "Masuk",
+                  })
+                }
               />
             }
           >
@@ -129,6 +136,12 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
                 href={WHATSAPP_PURCHASE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackConversionEvent("whatsapp_click", {
+                    location: "header_cta",
+                    label: "Beli via WhatsApp",
+                  })
+                }
               />
             }
           >
@@ -200,6 +213,12 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
                       href={WHATSAPP_PURCHASE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackConversionEvent("whatsapp_click", {
+                          location: "mobile_drawer_cta",
+                          label: "Beli via WhatsApp",
+                        })
+                      }
                     />
                   }
                 >
@@ -215,6 +234,12 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
                       href={SITE_CONFIG.links.partnerPortal}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackConversionEvent("partnership_click", {
+                          location: "mobile_drawer_portal",
+                          label: "Masuk Portal Mitra",
+                        })
+                      }
                     />
                   }
                 >

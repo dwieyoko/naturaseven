@@ -477,3 +477,18 @@ export const LEADERBOARD_SNAPSHOT: Record<
   ],
 };
 
+function resolveSiteOrigin(): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured) {
+    return configured.replace(/\/+$/, "");
+  }
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) {
+    return `https://${vercelProd.replace(/\/+$/, "")}`;
+  }
+  return "https://naturaseven.com";
+}
+
+export const SITE_ORIGIN = resolveSiteOrigin();
+
+

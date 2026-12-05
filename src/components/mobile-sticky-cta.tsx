@@ -8,6 +8,7 @@ import {
   WHATSAPP_PURCHASE_URL,
   formatRupiah,
 } from "@/data/natura-seven";
+import { trackConversionEvent } from "@/lib/analytics";
 
 export function MobileStickyCta() {
   const [visible, setVisible] = React.useState(false);
@@ -46,6 +47,12 @@ export function MobileStickyCta() {
               href={WHATSAPP_PURCHASE_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackConversionEvent("whatsapp_click", {
+                  location: "mobile_sticky",
+                  label: "Beli via WhatsApp",
+                })
+              }
             />
           }
         >
