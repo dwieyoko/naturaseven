@@ -18,7 +18,7 @@ export function HeroSection() {
   return (
     <section id="beranda" className="pt-4 pb-8 sm:pt-6 sm:pb-12">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[10px] border border-border bg-[linear-gradient(135deg,#FFFFFF_0%,#EAF4F2_48%,#C5E4DE_100%)] p-6 sm:p-10 lg:p-14 xl:p-16 shadow-[0_8px_32px_-12px_rgba(22,118,101,0.12)]">
+        <div className="relative overflow-hidden rounded-[10px] border border-border bg-[linear-gradient(135deg,#FFFFFF_0%,#FBF1F3_48%,#F6E6EA_100%)] p-6 sm:p-10 lg:p-14 xl:p-16 shadow-[0_8px_32px_-12px_rgba(110,30,46,0.12)]">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Left Copy & Conversion Column */}
             <div className="flex flex-col items-start lg:col-span-7">
@@ -114,12 +114,12 @@ export function HeroSection() {
 
             {/* Right Product Photography Stage */}
             <div className="relative flex items-center justify-center lg:col-span-5">
-              {/* Subtle concentric wellness rings */}
+              {/* Subtle concentric luxury frames */}
               <div
                 aria-hidden="true"
-                className="relative flex aspect-square w-full max-w-[440px] items-center justify-center rounded-[10px] border border-sage/35 bg-surface/35 p-4 sm:p-5"
+                className="relative flex aspect-square w-full max-w-[440px] items-center justify-center rounded-[10px] border border-border bg-surface/45 p-4 sm:p-5"
               >
-                <div className="relative flex size-full items-center justify-center rounded-[10px] border border-mint/60 bg-surface/45 p-3 sm:p-4">
+                <div className="relative flex size-full items-center justify-center rounded-[10px] border border-accent bg-surface/65 p-3 sm:p-4">
                   <div className="relative size-full max-h-[370px] max-w-[330px]">
                     <Image
                       src={SITE_CONFIG.product.images.cutout}
@@ -127,7 +127,7 @@ export function HeroSection() {
                       fill
                       priority
                       sizes="(max-width: 1024px) 85vw, 38vw"
-                      className="object-contain drop-shadow-[0_24px_32px_rgba(22,118,101,0.18)]"
+                      className="object-contain drop-shadow-[0_24px_32px_rgba(26,10,15,0.18)]"
                     />
                   </div>
                 </div>

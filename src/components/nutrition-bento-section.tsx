@@ -50,7 +50,7 @@ export function NutritionBentoSection() {
             return (
               <Card
                 key={item.id}
-                className="justify-between transition-shadow duration-200 hover:shadow-[0_12px_28px_-12px_rgba(22,118,101,0.16)]"
+                className="justify-between transition-shadow duration-200 hover:shadow-[0_12px_28px_-12px_rgba(110,30,46,0.16)]"
               >
                 <CardHeader className="pb-2">
                   <div className="mb-3 flex items-center justify-between gap-2">
@@ -64,7 +64,7 @@ export function NutritionBentoSection() {
                   <CardTitle className="text-xl font-bold text-foreground">
                     {item.name}
                   </CardTitle>
-                  <p className="text-xs font-medium text-muted-teal">
+                  <p className="text-xs font-medium text-muted-rose">
                     {item.role}
                   </p>
                 </CardHeader>
@@ -105,15 +105,15 @@ export function NutritionBentoSection() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[10px] bg-primary p-7 text-primary-foreground sm:p-9 lg:col-span-6 shadow-[0_14px_34px_-14px_rgba(22,118,101,0.55)]">
+          <div className="flex flex-col justify-between rounded-[10px] bg-foreground p-7 text-surface sm:p-9 lg:col-span-6 shadow-[0_14px_34px_-14px_rgba(26,10,15,0.45)]">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-primary-foreground/90">
+              <p className="text-xs font-bold uppercase tracking-widest text-blush">
                 {SITE_CONFIG.product.shortName} · {SITE_CONFIG.product.packaging}
               </p>
               <p className="mt-2 text-4xl font-extrabold tracking-tight tabular-nums sm:text-[42px]">
                 {formatRupiah(SITE_CONFIG.product.priceNormal)}
               </p>
-              <p className="mt-2 text-sm text-primary-foreground/85">
+              <p className="mt-2 text-sm text-surface/85">
                 Pesan langsung melalui WhatsApp resmi admin{" "}
                 {SITE_CONFIG.company} ({SITE_CONFIG.contact.whatsappDisplay}).
               </p>

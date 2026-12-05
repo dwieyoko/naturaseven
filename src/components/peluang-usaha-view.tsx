@@ -53,7 +53,7 @@ export function PeluangUsahaView({
         {/* Hero Header */}
         <section className="pt-4 pb-10 sm:pt-6 sm:pb-14">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[10px] border border-border bg-[linear-gradient(135deg,#FFFFFF_0%,#EAF4F2_50%,#C5E4DE_100%)] p-6 sm:p-10 lg:p-14 shadow-[0_8px_30px_-14px_rgba(22,118,101,0.12)]">
+            <div className="rounded-[10px] border border-border bg-[linear-gradient(135deg,#FFFFFF_0%,#FBF1F3_50%,#F6E6EA_100%)] p-6 sm:p-10 lg:p-14 shadow-[0_8px_30px_-14px_rgba(110,30,46,0.12)]">
               <nav
                 aria-label="Breadcrumb"
                 className="mb-6 flex items-center gap-2 text-xs font-medium text-muted-foreground"
@@ -300,7 +300,7 @@ export function PeluangUsahaView({
                   key={pkg.id}
                   className={
                     pkg.featured
-                      ? "border-primary bg-primary text-primary-foreground shadow-[0_16px_40px_-14px_rgba(22,118,101,0.45)]"
+                      ? "border-foreground bg-foreground text-surface shadow-[0_16px_40px_-14px_rgba(26,10,15,0.4)]"
                       : "bg-surface"
                   }
                 >
@@ -386,7 +386,7 @@ export function PeluangUsahaView({
                   <CardFooter
                     className={
                       pkg.featured
-                        ? "border-primary-foreground/15 bg-primary-hover/50 flex flex-col sm:flex-row gap-3"
+                        ? "border-surface/15 bg-surface/5 flex flex-col sm:flex-row gap-3"
                         : "bg-background/60 flex flex-col sm:flex-row gap-3"
                     }
                   >
