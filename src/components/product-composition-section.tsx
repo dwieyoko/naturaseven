@@ -1,0 +1,175 @@
+"use client";
+
+import { CheckCircle2, FileCheck2, FlaskConical, Package } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { MAIN_BENEFITS, SITE_CONFIG } from "@/data/natura-seven";
+
+export function ProductCompositionSection() {
+  return (
+    <section id="komposisi" className="bg-secondary/50 py-20 sm:py-28">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="text-sm font-bold text-primary">
+            Komposisi &amp; Rincian Produk
+          </p>
+          <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">
+            Detail Manfaat, Zat Aktif, dan Legalitas
+          </h2>
+          <p className="mt-3 text-base text-muted-foreground">
+            Semua informasi produk disajikan sesuai keterangan resmi Channa
+            Seven dari {SITE_CONFIG.company}.
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Structured Spec Ledger */}
+          <Card className="lg:col-span-4 bg-surface">
+            <CardContent className="flex flex-col gap-5">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Spesifikasi Kemasan
+                </p>
+                <p className="mt-1 text-xl font-bold text-foreground">
+                  {SITE_CONFIG.product.shortName}
+                </p>
+              </div>
+
+              <Separator />
+
+              <dl className="flex flex-col gap-4 text-sm">
+                <div className="flex items-start justify-between gap-4">
+                  <dt className="text-muted-foreground">Zat Aktif</dt>
+                  <dd className="text-right font-semibold text-foreground">
+                    {SITE_CONFIG.product.latinName} 400 mg
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-4">
+                  <dt className="text-muted-foreground">Isi Kemasan</dt>
+                  <dd className="text-right font-semibold text-foreground">
+                    {SITE_CONFIG.product.packaging}
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-4">
+                  <dt className="text-muted-foreground">Albumin</dt>
+                  <dd className="text-right font-semibold text-primary">
+                    3,4 gr%
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-4">
+                  <dt className="text-muted-foreground">Izin Edar</dt>
+                  <dd className="text-right font-semibold text-foreground tabular-nums">
+                    {SITE_CONFIG.legal.izinEdar}
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-4">
+                  <dt className="text-muted-foreground">Aturan Pakai</dt>
+                  <dd className="text-right font-semibold text-foreground">
+                    1–2 kapsul / hari
+                  </dd>
+                </div>
+              </dl>
+            </CardContent>
+          </Card>
+
+          {/* Interactive Tabs Panel */}
+          <div className="lg:col-span-8">
+            <Tabs defaultValue="manfaat" className="w-full">
+              <TabsList className="h-auto w-full flex-wrap justify-start gap-1 bg-surface p-1.5 sm:w-fit">
+                <TabsTrigger value="manfaat">9 Manfaat Utama</TabsTrigger>
+                <TabsTrigger value="mekanisme">Mekanisme Kerja</TabsTrigger>
+                <TabsTrigger value="legalitas">
+                  Legalitas &amp; Penyimpanan
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="manfaat" className="mt-4">
+                <Card className="bg-surface">
+                  <CardContent>
+                    <p className="text-sm font-bold text-foreground">
+                      Sembilan dukungan manfaat Channa Seven:
+                    </p>
+                    <ul className="mt-5 grid gap-3.5 sm:grid-cols-2">
+                      {MAIN_BENEFITS.map((benefit) => (
+                        <li
+                          key={benefit}
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground/90"
+                        >
+                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                          <span>{benefit}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="mekanisme" className="mt-4">
+                <Card className="bg-surface">
+                  <CardContent className="flex flex-col gap-5">
+                    <div className="flex items-start gap-3">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-secondary text-primary">
+                        <FlaskConical className="size-5" />
+                      </span>
+                      <div>
+                        <h3 className="font-bold text-foreground">
+                          Sinergi Albumin, Asam Amino, dan Omega 3 · 6 · 9
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                          {SITE_CONFIG.product.mechanism}
+                        </p>
+                      </div>
+                    </div>
+                    <Separator />
+                    <p className="text-sm text-muted-foreground">
+                      <strong className="text-foreground">Komposisi:</strong>{" "}
+                      {SITE_CONFIG.product.composition} (Albumin 3,4 gr%,
+                      Omega-3 EPA &amp; DHA, Asam Arakidonat Omega-6, Asam Oleat
+                      Omega-9, Asam Amino Esensial, Zinc, dan Tembaga).
+                    </p>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="legalitas" className="mt-4">
+                <Card className="bg-surface">
+                  <CardContent className="flex flex-col gap-5">
+                    <div className="flex items-start gap-3">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-secondary text-primary">
+                        <FileCheck2 className="size-5" />
+                      </span>
+                      <div>
+                        <h3 className="font-bold text-foreground">
+                          BPOM RI {SITE_CONFIG.legal.izinEdar}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                          {SITE_CONFIG.legal.category}. Dikelola oleh{" "}
+                          {SITE_CONFIG.company}, {SITE_CONFIG.contact.office}.
+                        </p>
+                      </div>
+                    </div>
+                    <Separator />
+                    <div className="flex items-start gap-3">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-secondary text-primary">
+                        <Package className="size-5" />
+                      </span>
+                      <div>
+                        <h3 className="font-bold text-foreground">
+                          Petunjuk Penyimpanan
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                          {SITE_CONFIG.product.storage}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,54 @@
+"use client";
+
+import * as React from "react";
+import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  SITE_CONFIG,
+  WHATSAPP_PURCHASE_URL,
+  formatRupiah,
+} from "@/data/natura-seven";
+
+export function MobileStickyCta() {
+  const [visible, setVisible] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => {
+      setVisible(window.scrollY > 420);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur-md shadow-[0_-4px_18px_rgba(5,7,7,0.08)] md:hidden">
+      <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
+        <div className="flex flex-col leading-tight">
+          <span className="text-xs font-medium text-muted-foreground">
+            {SITE_CONFIG.product.shortName} · 70 Kapsul
+          </span>
+          <span className="text-base font-bold text-foreground tabular-nums">
+            {formatRupiah(SITE_CONFIG.product.priceNormal)}
+          </span>
+        </div>
+        <Button
+          size="default"
+          className="shrink-0"
+          render={
+            <a
+              href={WHATSAPP_PURCHASE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            />
+          }
+        >
+          Beli via WhatsApp
+          <ArrowUpRight data-icon="inline-end" />
+        </Button>
+      </div>
+    </div>
+  );
+}
