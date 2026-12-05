@@ -63,14 +63,19 @@ export function ProductCatalogView() {
         <Card className="mt-8 overflow-hidden bg-surface p-0">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Image Column */}
-            <div className="relative bg-secondary/50 p-6 sm:p-10 lg:col-span-5 flex flex-col items-center justify-center">
+            <div className="relative bg-navy-stage p-6 text-surface sm:p-10 lg:col-span-5 flex flex-col items-center justify-center">
               <div className="mb-4 flex w-full items-center justify-between">
-                <Badge variant="mint">Unggulan · Herbal</Badge>
-                <span className="text-xs font-bold text-primary">
+                <Badge
+                  variant="outline"
+                  className="border-surface/25 bg-surface/10 text-ice"
+                >
+                  Unggulan · Herbal
+                </Badge>
+                <span className="text-xs font-bold text-powder">
                   {SITE_CONFIG.legal.izinEdar}
                 </span>
               </div>
-              <div className="relative aspect-square w-full max-w-[320px] overflow-hidden rounded-[10px] border border-border bg-surface shadow-xs">
+              <div className="relative aspect-square w-full max-w-[320px] overflow-hidden rounded-[10px] border border-surface/20 bg-surface shadow-md">
                 <Image
                   src={SITE_CONFIG.product.images.hero}
                   alt={SITE_CONFIG.product.name}
@@ -79,7 +84,7 @@ export function ProductCatalogView() {
                   className="object-cover"
                 />
               </div>
-              <p className="mt-4 text-xs font-semibold text-muted-foreground">
+              <p className="mt-4 text-xs font-semibold text-ice/80">
                 Kemasan: {SITE_CONFIG.product.packaging}
               </p>
             </div>

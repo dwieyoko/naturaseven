@@ -25,47 +25,47 @@ export function ProductCompositionSection() {
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Structured Spec Ledger */}
-          <Card className="lg:col-span-4 bg-surface">
+          <Card className="lg:col-span-4 border-navy-royal/45 bg-navy-stage text-surface shadow-[0_14px_34px_-14px_rgba(11,21,40,0.45)]">
             <CardContent className="flex flex-col gap-5">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <p className="text-xs font-semibold uppercase tracking-wider text-ice/80">
                   Spesifikasi Kemasan
                 </p>
-                <p className="mt-1 text-xl font-bold text-foreground">
+                <p className="mt-1 text-xl font-bold text-surface">
                   {SITE_CONFIG.product.shortName}
                 </p>
               </div>
 
-              <Separator />
+              <Separator className="bg-surface/15" />
 
               <dl className="flex flex-col gap-4 text-sm">
                 <div className="flex items-start justify-between gap-4">
-                  <dt className="text-muted-foreground">Zat Aktif</dt>
-                  <dd className="text-right font-semibold text-foreground">
+                  <dt className="text-ice/75">Zat Aktif</dt>
+                  <dd className="text-right font-semibold text-surface">
                     {SITE_CONFIG.product.latinName} 400 mg
                   </dd>
                 </div>
                 <div className="flex items-start justify-between gap-4">
-                  <dt className="text-muted-foreground">Isi Kemasan</dt>
-                  <dd className="text-right font-semibold text-foreground">
+                  <dt className="text-ice/75">Isi Kemasan</dt>
+                  <dd className="text-right font-semibold text-surface">
                     {SITE_CONFIG.product.packaging}
                   </dd>
                 </div>
                 <div className="flex items-start justify-between gap-4">
-                  <dt className="text-muted-foreground">Albumin</dt>
-                  <dd className="text-right font-semibold text-primary">
+                  <dt className="text-ice/75">Albumin</dt>
+                  <dd className="text-right font-semibold text-powder">
                     3,4 gr%
                   </dd>
                 </div>
                 <div className="flex items-start justify-between gap-4">
-                  <dt className="text-muted-foreground">Izin Edar</dt>
-                  <dd className="text-right font-semibold text-foreground tabular-nums">
+                  <dt className="text-ice/75">Izin Edar</dt>
+                  <dd className="text-right font-semibold text-surface tabular-nums">
                     {SITE_CONFIG.legal.izinEdar}
                   </dd>
                 </div>
                 <div className="flex items-start justify-between gap-4">
-                  <dt className="text-muted-foreground">Aturan Pakai</dt>
-                  <dd className="text-right font-semibold text-foreground">
+                  <dt className="text-ice/75">Aturan Pakai</dt>
+                  <dd className="text-right font-semibold text-surface">
                     1–2 kapsul / hari
                   </dd>
                 </div>

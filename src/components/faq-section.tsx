@@ -35,22 +35,25 @@ export function FaqSection({
   waPrompt = "Halo Tim Natura Seven, saya ingin bertanya tentang Channa Seven.",
 }: FaqSectionProps) {
   return (
-    <section id={id} className="bg-secondary/45 py-20 sm:py-24">
+    <section
+      id={id}
+      className="bg-navy-stage-alt py-20 text-surface sm:py-24"
+    >
       <div className="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-bold text-primary">Tanya Jawab</p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">
+            <p className="text-sm font-bold text-powder">Tanya Jawab</p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-surface sm:text-4xl">
               {heading}
             </h2>
-            <p className="mt-2.5 max-w-[54ch] text-base text-muted-foreground">
+            <p className="mt-2.5 max-w-[54ch] text-base text-ice/85">
               {subheading}
             </p>
           </div>
           <Button
-            variant="outline"
+            variant="surface"
             size="default"
-            className="shrink-0 bg-surface"
+            className="shrink-0"
             render={
               <a
                 href={buildWhatsAppUrl(waPrompt)}
@@ -64,7 +67,7 @@ export function FaqSection({
           </Button>
         </div>
 
-        <div className="mt-10 rounded-[10px] border border-border bg-surface px-6 sm:px-8 shadow-[0_2px_14px_-6px_rgba(5,7,7,0.05)]">
+        <div className="mt-10 rounded-[10px] border border-surface/15 bg-surface px-6 text-foreground sm:px-8 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.45)]">
           <Accordion>
             {items.map((faq, index) => (
               <AccordionItem key={faq.question} value={`item-${index}`}>
@@ -79,14 +82,14 @@ export function FaqSection({
           </Accordion>
         </div>
 
-        <p className="mt-6 text-center text-xs text-muted-foreground">
+        <p className="mt-6 text-center text-xs text-ice/80">
           Butuh konsultasi langsung? Hubungi layanan resmi {SITE_CONFIG.company}{" "}
           di WhatsApp{" "}
           <a
             href={buildWhatsAppUrl(waPrompt)}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+            className="font-semibold text-surface underline underline-offset-4 hover:text-powder"
           >
             {SITE_CONFIG.contact.whatsappDisplay}
           </a>

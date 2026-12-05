@@ -60,22 +60,22 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-200 border-b",
+        "sticky top-0 z-40 w-full transition-all duration-200 border-b text-surface",
         scrolled
-          ? "bg-background/95 backdrop-blur-md border-border shadow-[0_2px_16px_-6px_rgba(5,7,7,0.06)]"
-          : "bg-background/90 backdrop-blur-sm border-transparent"
+          ? "bg-navy-deep/98 backdrop-blur-md border-surface/15 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.5)]"
+          : "bg-navy-deep border-surface/10"
       )}
     >
       <div className="mx-auto flex h-18 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2 shrink-0 rounded-[10px] py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex items-center gap-2 shrink-0 rounded-[10px] py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface"
         >
-          <span className="flex size-8 items-center justify-center rounded-[10px] bg-primary/10 text-primary">
+          <span className="flex size-8 items-center justify-center rounded-[10px] border border-surface/20 bg-surface/10 text-ice">
             <Leaf className="size-4" />
           </span>
-          <span className="text-lg font-extrabold tracking-tight text-foreground">
-            natura <span className="text-primary">seven.</span>
+          <span className="text-lg font-extrabold tracking-tight text-surface">
+            natura <span className="text-powder">seven.</span>
           </span>
         </Link>
 
@@ -91,8 +91,8 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
                     render={<Link href={item.href} />}
                     className={cn(
                       navigationMenuTriggerStyle(),
-                      "rounded-[10px] bg-transparent px-4 text-sm font-semibold text-muted-foreground hover:bg-secondary/80 hover:text-foreground",
-                      isActive && "bg-secondary text-foreground font-bold"
+                      "rounded-[10px] bg-transparent px-4 text-sm font-semibold text-ice/80 hover:bg-surface/10 hover:text-surface focus:bg-surface/15 focus:text-surface",
+                      isActive && "bg-surface/15 text-surface font-bold"
                     )}
                   >
                     {item.label}
@@ -107,7 +107,7 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
           <Button
             variant="ghost"
             size="sm"
-            className="hidden sm:inline-flex text-muted-foreground hover:text-foreground"
+            className="hidden sm:inline-flex text-ice/85 hover:bg-surface/10 hover:text-surface"
             render={
               <a
                 href={SITE_CONFIG.links.partnerPortal}
@@ -121,6 +121,7 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
           </Button>
 
           <Button
+            variant="surface"
             size="default"
             className="hidden sm:inline-flex"
             render={
@@ -142,7 +143,7 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
                   variant="outline"
                   size="icon"
                   aria-label="Buka menu navigasi"
-                  className="lg:hidden border-border bg-surface text-foreground"
+                  className="lg:hidden border-surface/25 bg-surface/10 text-surface hover:border-surface/50 hover:bg-surface/20 hover:text-surface"
                 />
               }
             >
@@ -150,14 +151,14 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-[86vw] max-w-sm bg-background p-0"
+              className="w-[86vw] max-w-sm border-surface/15 bg-navy-deep p-0 text-surface"
             >
-              <SheetHeader className="border-b border-border px-6 py-5 text-left">
-                <SheetTitle className="text-lg font-extrabold tracking-tight text-foreground">
-                  natura <span className="text-primary">seven.</span>
+              <SheetHeader className="border-b border-surface/15 px-6 py-5 text-left">
+                <SheetTitle className="text-lg font-extrabold tracking-tight text-surface">
+                  natura <span className="text-powder">seven.</span>
                 </SheetTitle>
-                <SheetDescription className="flex items-center gap-1.5 text-xs">
-                  <ShieldCheck className="size-3.5 text-primary" />
+                <SheetDescription className="flex items-center gap-1.5 text-xs text-ice/80">
+                  <ShieldCheck className="size-3.5 text-powder" />
                   Resmi BPOM {SITE_CONFIG.legal.izinEdar}
                 </SheetDescription>
               </SheetHeader>
@@ -175,8 +176,8 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
                         <Link
                           href={item.href}
                           className={cn(
-                            "flex items-center justify-between rounded-[10px] px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary",
-                            isActive && "bg-secondary text-primary"
+                            "flex items-center justify-between rounded-[10px] px-4 py-2.5 text-sm font-semibold text-ice/85 transition-colors hover:bg-surface/10 hover:text-surface",
+                            isActive && "bg-surface/15 text-surface font-bold"
                           )}
                         />
                       }
@@ -187,10 +188,11 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
                 })}
               </nav>
 
-              <Separator />
+              <Separator className="bg-surface/15" />
 
               <div className="mt-auto flex flex-col gap-3 p-5">
                 <Button
+                  variant="surface"
                   size="lg"
                   className="w-full"
                   render={
@@ -207,7 +209,7 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
                 <Button
                   variant="outline"
                   size="default"
-                  className="w-full bg-surface"
+                  className="w-full border-surface/30 bg-transparent text-surface hover:border-surface hover:bg-surface/10 hover:text-surface"
                   render={
                     <a
                       href={SITE_CONFIG.links.partnerPortal}

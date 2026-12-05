@@ -40,32 +40,77 @@ export function PartnershipPreviewSection() {
             {PARTNERSHIP_PACKAGES.map((pkg) => (
               <div
                 key={pkg.id}
-                className="flex flex-col justify-between rounded-[10px] border border-border bg-surface p-6 shadow-[0_2px_14px_-6px_rgba(5,7,7,0.05)]"
+                className={
+                  pkg.featured
+                    ? "flex flex-col justify-between rounded-[10px] border border-navy-royal/45 bg-navy-stage p-6 text-surface shadow-[0_16px_38px_-14px_rgba(11,21,40,0.45)]"
+                    : "flex flex-col justify-between rounded-[10px] border border-border bg-surface p-6 shadow-[0_4px_18px_-8px_rgba(11,21,40,0.1)]"
+                }
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-lg font-bold text-foreground">
+                    <span
+                      className={
+                        pkg.featured
+                          ? "text-lg font-bold text-surface"
+                          : "text-lg font-bold text-foreground"
+                      }
+                    >
                       {pkg.name}
                     </span>
-                    <Badge variant={pkg.featured ? "mint" : "secondary"}>
+                    <Badge
+                      variant={pkg.featured ? "outline" : "secondary"}
+                      className={
+                        pkg.featured
+                          ? "border-surface/25 bg-surface/10 text-ice"
+                          : ""
+                      }
+                    >
                       {pkg.tierLabel}
                     </Badge>
                   </div>
-                  <p className="mt-3 text-3xl font-extrabold text-primary tabular-nums">
+                  <p
+                    className={
+                      pkg.featured
+                        ? "mt-3 text-3xl font-extrabold text-surface tabular-nums"
+                        : "mt-3 text-3xl font-extrabold text-primary tabular-nums"
+                    }
+                  >
                     {formatRupiah(pkg.price)}
                   </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
+                  <p
+                    className={
+                      pkg.featured
+                        ? "mt-1 text-xs text-ice/80"
+                        : "mt-1 text-xs text-muted-foreground"
+                    }
+                  >
                     {pkg.unitLabel} · {pkg.subtitle}
                   </p>
                 </div>
 
-                <ul className="mt-5 flex flex-col gap-2 border-t border-border pt-4">
+                <ul
+                  className={
+                    pkg.featured
+                      ? "mt-5 flex flex-col gap-2 border-t border-surface/15 pt-4"
+                      : "mt-5 flex flex-col gap-2 border-t border-border pt-4"
+                  }
+                >
                   {pkg.highlights.slice(0, 3).map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"
+                      className={
+                        pkg.featured
+                          ? "flex items-start gap-2 text-xs leading-relaxed text-ice/85"
+                          : "flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"
+                      }
                     >
-                      <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                      <Check
+                        className={
+                          pkg.featured
+                            ? "mt-0.5 size-3.5 shrink-0 text-powder"
+                            : "mt-0.5 size-3.5 shrink-0 text-primary"
+                        }
+                      />
                       <span>{item}</span>
                     </li>
                   ))}

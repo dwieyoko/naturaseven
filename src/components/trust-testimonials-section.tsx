@@ -37,7 +37,7 @@ export function TrustTestimonialsSection() {
                 return (
                   <Card key={pillar.label} size="sm" className="bg-surface">
                     <CardContent className="flex items-start gap-3.5">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-secondary text-primary">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-primary text-primary-foreground shadow-xs">
                         <Icon className="size-5" />
                       </span>
                       <div>
@@ -60,8 +60,8 @@ export function TrustTestimonialsSection() {
 
           {/* Authentic YouTube Video Embed */}
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-[10px] border border-border bg-surface shadow-[0_8px_28px_-12px_rgba(5,7,7,0.08)]">
-              <div className="aspect-video w-full bg-secondary">
+            <div className="overflow-hidden rounded-[10px] border border-navy-royal/45 bg-navy-stage text-surface shadow-[0_18px_42px_-16px_rgba(11,21,40,0.45)]">
+              <div className="aspect-video w-full bg-navy-deep">
                 <iframe
                   src={SITE_CONFIG.testimonialVideo.embedUrl}
                   title={SITE_CONFIG.testimonialVideo.title}
@@ -71,12 +71,12 @@ export function TrustTestimonialsSection() {
                   className="size-full border-0"
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface px-6 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-surface/15 bg-navy-deep px-6 py-4">
                 <div>
-                  <p className="text-sm font-bold text-foreground">
+                  <p className="text-sm font-bold text-surface">
                     {SITE_CONFIG.testimonialVideo.title}
                   </p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-ice/80">
                     Dokumentasi video testimoni resmi Natura Seven
                   </p>
                 </div>
@@ -84,7 +84,7 @@ export function TrustTestimonialsSection() {
                   href={`https://www.youtube.com/watch?v=${SITE_CONFIG.testimonialVideo.youtubeId}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-hover hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-powder hover:text-surface hover:underline"
                 >
                   Tonton di YouTube
                   <ExternalLink className="size-3.5" />

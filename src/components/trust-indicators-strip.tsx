@@ -37,16 +37,16 @@ export function TrustIndicatorsStrip() {
             return (
               <div
                 key={item.label}
-                className="flex items-center gap-3.5 rounded-[10px] border border-border bg-surface px-5 py-4 shadow-[0_2px_10px_-6px_rgba(5,7,7,0.05)]"
+                className="flex items-center gap-3.5 rounded-[10px] border border-navy-royal/45 bg-navy-mid px-5 py-4 text-surface shadow-[0_8px_22px_-12px_rgba(11,21,40,0.45)]"
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-secondary text-primary">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-surface/20 bg-surface/10 text-ice">
                   <Icon className="size-4.5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-muted-foreground">
+                  <p className="text-xs font-medium text-ice/80">
                     {item.label}
                   </p>
-                  <p className="text-sm font-bold leading-snug text-foreground">
+                  <p className="text-sm font-bold leading-snug text-surface">
                     {item.value}
                   </p>
                 </div>

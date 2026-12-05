@@ -172,12 +172,12 @@ export default async function BeritaDetailPage({
                 </CardContent>
               </Card>
 
-              <Card className="bg-primary text-primary-foreground">
+              <Card className="border-navy-royal/45 bg-navy-stage text-surface shadow-lg">
                 <CardContent className="flex flex-col gap-3">
-                  <p className="text-base font-extrabold">
+                  <p className="text-base font-extrabold text-surface">
                     Punya pertanyaan tentang artikel ini?
                   </p>
-                  <p className="text-xs text-primary-foreground/85 leading-relaxed">
+                  <p className="text-xs leading-relaxed text-ice/85">
                     Tim Natura Seven siap membantu menjawab seputar kandungan
                     Channa Seven dan aturan konsumsi.
                   </p>

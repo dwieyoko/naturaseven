@@ -50,21 +50,21 @@ export function NutritionBentoSection() {
             return (
               <Card
                 key={item.id}
-                className="justify-between transition-shadow duration-200 hover:shadow-[0_12px_28px_-12px_rgba(22,44,82,0.16)]"
+                className="justify-between border-border/90 transition-shadow duration-200 hover:shadow-[0_14px_30px_-12px_rgba(11,21,40,0.22)]"
               >
                 <CardHeader className="pb-2">
                   <div className="mb-3 flex items-center justify-between gap-2">
-                    <span className="flex size-11 items-center justify-center rounded-[10px] bg-secondary text-primary">
+                    <span className="flex size-11 items-center justify-center rounded-[10px] bg-primary text-primary-foreground shadow-xs">
                       <Icon className="size-5" />
                     </span>
-                    <span className="rounded-[10px] bg-background px-3 py-1 text-xs font-semibold text-primary border border-border">
+                    <span className="rounded-[10px] border border-border bg-secondary/75 px-3 py-1 text-xs font-semibold text-primary">
                       {item.measure}
                     </span>
                   </div>
                   <CardTitle className="text-xl font-bold text-foreground">
                     {item.name}
                   </CardTitle>
-                  <p className="text-xs font-medium text-muted-navy">
+                  <p className="text-xs font-semibold text-muted-navy">
                     {item.role}
                   </p>
                 </CardHeader>
@@ -78,17 +78,17 @@ export function NutritionBentoSection() {
           })}
         </div>
 
-        {/* Bottom 2-column Asymmetric Bento Pair */}
+        {/* Bottom 2-column Asymmetric Navy Bento Pair */}
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="flex flex-col justify-between rounded-[10px] border border-border bg-secondary/85 p-7 sm:p-9 lg:col-span-6">
+          <div className="flex flex-col justify-between rounded-[10px] border border-navy-royal/45 bg-navy-stage-alt p-7 text-surface sm:p-9 lg:col-span-6 shadow-[0_14px_34px_-14px_rgba(11,21,40,0.4)]">
             <div>
-              <span className="flex size-11 items-center justify-center rounded-[10px] bg-surface text-primary shadow-2xs">
+              <span className="flex size-11 items-center justify-center rounded-[10px] border border-surface/20 bg-surface/10 text-ice">
                 <Leaf className="size-5" />
               </span>
-              <h3 className="mt-5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              <h3 className="mt-5 text-2xl font-bold tracking-tight text-surface sm:text-3xl">
                 Mengenal Channa Seven
               </h3>
-              <p className="mt-2.5 max-w-[46ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="mt-2.5 max-w-[46ch] text-sm leading-relaxed text-ice/85 sm:text-base">
                 Diproses dari ekstrak minyak ikan gabus pilihan dengan kadar
                 albumin 3,4 gr% serta terdaftar resmi BPOM{" "}
                 {SITE_CONFIG.legal.izinEdar}.
@@ -97,7 +97,7 @@ export function NutritionBentoSection() {
             <div className="mt-6">
               <a
                 href="#mengenal-produk"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-surface hover:text-powder transition-colors"
               >
                 Pelajari lebih lanjut
                 <ArrowUpRight className="size-4" />
@@ -105,7 +105,7 @@ export function NutritionBentoSection() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[10px] bg-foreground p-7 text-surface sm:p-9 lg:col-span-6 shadow-[0_14px_34px_-14px_rgba(11,21,40,0.45)]">
+          <div className="flex flex-col justify-between rounded-[10px] border border-navy-royal/45 bg-navy-stage p-7 text-surface sm:p-9 lg:col-span-6 shadow-[0_14px_34px_-14px_rgba(11,21,40,0.45)]">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-ice">
                 {SITE_CONFIG.product.shortName} · {SITE_CONFIG.product.packaging}

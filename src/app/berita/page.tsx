@@ -28,43 +28,46 @@ export default function BeritaPage() {
         {/* Hero */}
         <section className="pt-4 pb-6 sm:pt-6 sm:pb-10">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[10px] border border-border bg-[linear-gradient(135deg,#FFFFFF_0%,#F2F5FB_50%,#E8EEF7_100%)] p-6 sm:p-10 lg:p-14 shadow-[0_8px_30px_-14px_rgba(22,44,82,0.12)]">
+            <div className="rounded-[10px] border border-navy-royal/45 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_20px_50px_-18px_rgba(11,21,40,0.5)]">
               <nav
                 aria-label="Breadcrumb"
-                className="mb-6 flex items-center gap-2 text-xs font-medium text-muted-foreground"
+                className="mb-6 flex items-center gap-2 text-xs font-medium text-ice/80"
               >
-                <Link href="/" className="hover:text-primary transition-colors">
+                <Link href="/" className="hover:text-surface transition-colors">
                   Beranda
                 </Link>
                 <ChevronRight className="size-3.5" />
-                <span className="font-semibold text-foreground">Berita</span>
+                <span className="font-semibold text-surface">Berita</span>
               </nav>
 
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-7">
-                  <Badge variant="surface" className="mb-4">
-                    <BookOpen className="text-primary" data-icon="inline-start" />
+                  <Badge
+                    variant="outline"
+                    className="mb-4 border-surface/25 bg-surface/10 text-ice"
+                  >
+                    <BookOpen className="text-powder" data-icon="inline-start" />
                     Berita &amp; Referensi
                   </Badge>
-                  <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[54px]">
+                  <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-surface sm:text-5xl lg:text-[54px]">
                     Cerita Pemulihan &amp; Riset Herbal
                   </h1>
-                  <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ice/85 sm:text-lg">
                     Artikel, studi kasus, dan referensi terbaru seputar peran
                     albumin serta nutrisi alami{" "}
-                    <span className="italic">Channa striata</span> dalam
+                    <span className="italic text-surface">Channa striata</span> dalam
                     mendukung kesehatan tubuh.
                   </p>
 
                   <div className="mt-7 flex flex-wrap gap-3">
-                    <Button size="lg" render={<a href="#artikel" />}>
+                    <Button variant="surface" size="lg" render={<a href="#artikel" />}>
                       Jelajahi Artikel
                       <ArrowUpRight data-icon="inline-end" />
                     </Button>
                     <Button
                       variant="outline"
                       size="lg"
-                      className="bg-surface/80"
+                      className="border-surface/35 bg-transparent text-surface hover:border-surface hover:bg-surface/10 hover:text-surface"
                       render={
                         <a
                           href={consultArticleWa}
@@ -80,7 +83,7 @@ export default function BeritaPage() {
                 </div>
 
                 <div className="lg:col-span-5">
-                  <Card className="bg-surface/95">
+                  <Card className="bg-surface text-foreground shadow-lg">
                     <CardContent className="flex flex-col gap-3">
                       <Badge variant="mint">Artikel Terbaru</Badge>
                       <h2 className="text-xl font-extrabold leading-snug text-foreground">

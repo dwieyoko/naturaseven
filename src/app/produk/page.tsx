@@ -53,36 +53,40 @@ export default function ProdukPage() {
         {/* Hero */}
         <section className="pt-4 pb-8 sm:pt-6 sm:pb-10">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[10px] border border-border bg-[linear-gradient(135deg,#FFFFFF_0%,#F2F5FB_50%,#E8EEF7_100%)] p-6 sm:p-10 lg:p-14 shadow-[0_8px_30px_-14px_rgba(22,44,82,0.12)]">
+            <div className="rounded-[10px] border border-navy-royal/45 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_20px_50px_-18px_rgba(11,21,40,0.5)]">
               <nav
                 aria-label="Breadcrumb"
-                className="mb-6 flex items-center gap-2 text-xs font-medium text-muted-foreground"
+                className="mb-6 flex items-center gap-2 text-xs font-medium text-ice/80"
               >
-                <Link href="/" className="hover:text-primary transition-colors">
+                <Link href="/" className="hover:text-surface transition-colors">
                   Beranda
                 </Link>
                 <ChevronRight className="size-3.5" />
-                <span className="font-semibold text-foreground">Produk</span>
+                <span className="font-semibold text-surface">Produk</span>
               </nav>
 
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-7">
-                  <Badge variant="surface" className="mb-4">
-                    <ShieldCheck className="text-primary" data-icon="inline-start" />
+                  <Badge
+                    variant="outline"
+                    className="mb-4 border-surface/25 bg-surface/10 text-ice"
+                  >
+                    <ShieldCheck className="text-powder" data-icon="inline-start" />
                     Katalog Produk · BPOM {SITE_CONFIG.legal.izinEdar}
                   </Badge>
-                  <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[54px]">
+                  <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-surface sm:text-5xl lg:text-[54px]">
                     Solusi Kesehatan Alami &amp; Terdaftar Resmi
                   </h1>
-                  <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ice/85 sm:text-lg">
                     Temukan suplemen minyak ikan gabus{" "}
-                    <strong className="text-foreground">Channa Seven</strong>{" "}
+                    <strong className="text-surface">Channa Seven</strong>{" "}
                     dengan kandungan alami, izin edar resmi BPOM, dan layanan
                     konsultasi langsung via WhatsApp.
                   </p>
 
                   <div className="mt-7 flex flex-wrap items-center gap-3">
                     <Button
+                      variant="surface"
                       size="lg"
                       render={
                         <a
@@ -98,7 +102,7 @@ export default function ProdukPage() {
                     <Button
                       variant="outline"
                       size="lg"
-                      className="bg-surface/80"
+                      className="border-surface/35 bg-transparent text-surface hover:border-surface hover:bg-surface/10 hover:text-surface"
                       render={
                         <a
                           href={WHATSAPP_CONSULT_URL}
@@ -113,7 +117,7 @@ export default function ProdukPage() {
                 </div>
 
                 <div className="lg:col-span-5">
-                  <Card className="bg-surface/95">
+                  <Card className="bg-surface text-foreground shadow-lg">
                     <CardContent className="flex items-center gap-5">
                       <div className="relative size-28 shrink-0 rounded-[10px] border border-border bg-background p-2">
                         <Image
@@ -167,7 +171,7 @@ export default function ProdukPage() {
                 return (
                   <Card key={item.title} className="bg-surface">
                     <CardHeader className="pb-2">
-                      <span className="flex size-11 items-center justify-center rounded-[10px] bg-secondary text-primary">
+                      <span className="flex size-11 items-center justify-center rounded-[10px] bg-primary text-primary-foreground shadow-xs">
                         <Icon className="size-5" />
                       </span>
                       <CardTitle className="pt-2 text-xl font-bold text-foreground">

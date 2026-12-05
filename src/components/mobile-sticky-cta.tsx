@@ -24,17 +24,18 @@ export function MobileStickyCta() {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur-md shadow-[0_-4px_18px_rgba(5,7,7,0.08)] md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-surface/15 bg-navy-deep/95 px-4 py-3 text-surface backdrop-blur-md shadow-[0_-8px_24px_rgba(0,0,0,0.28)] md:hidden">
       <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
         <div className="flex flex-col leading-tight">
-          <span className="text-xs font-medium text-muted-foreground">
+          <span className="text-xs font-medium text-ice/80">
             {SITE_CONFIG.product.shortName} · 70 Kapsul
           </span>
-          <span className="text-base font-bold text-foreground tabular-nums">
+          <span className="text-base font-bold text-surface tabular-nums">
             {formatRupiah(SITE_CONFIG.product.priceNormal)}
           </span>
         </div>
         <Button
+          variant="surface"
           size="default"
           className="shrink-0"
           render={
