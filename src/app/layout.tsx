@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { FloatingActions } from "@/components/floating-actions";
 import { SITE_CONFIG } from "@/data/natura-seven";
 
 const nunito = Nunito({
@@ -47,7 +48,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className={`${nunito.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <TooltipProvider delay={150}>{children}</TooltipProvider>
+        <TooltipProvider delay={150}>
+          {children}
+          <FloatingActions />
+        </TooltipProvider>
       </body>
     </html>
   );
