@@ -103,7 +103,7 @@ export function BeritaCatalog() {
             {filtered.map((article) => (
               <Card
                 key={article.id}
-                className="overflow-hidden bg-surface pt-0 transition-shadow duration-200 hover:shadow-[0_12px_28px_-12px_rgba(110,30,46,0.16)]"
+                className="overflow-hidden bg-surface pt-0 transition-shadow duration-200 hover:shadow-[0_12px_28px_-12px_rgba(22,44,82,0.16)]"
               >
                 <div className="relative aspect-[16/10] w-full bg-secondary">
                   <Image

@@ -28,7 +28,7 @@ export default function BeritaPage() {
         {/* Hero */}
         <section className="pt-4 pb-6 sm:pt-6 sm:pb-10">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[10px] border border-border bg-[linear-gradient(135deg,#FFFFFF_0%,#FBF1F3_50%,#F6E6EA_100%)] p-6 sm:p-10 lg:p-14 shadow-[0_8px_30px_-14px_rgba(110,30,46,0.12)]">
+            <div className="rounded-[10px] border border-border bg-[linear-gradient(135deg,#FFFFFF_0%,#F2F5FB_50%,#E8EEF7_100%)] p-6 sm:p-10 lg:p-14 shadow-[0_8px_30px_-14px_rgba(22,44,82,0.12)]">
               <nav
                 aria-label="Breadcrumb"
                 className="mb-6 flex items-center gap-2 text-xs font-medium text-muted-foreground"

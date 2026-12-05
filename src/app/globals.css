@@ -9,9 +9,9 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-primary-hover: var(--primary-hover);
-  --color-muted-rose: var(--muted-rose);
-  --color-blush: var(--blush);
-  --color-rose: var(--rose);
+  --color-muted-navy: var(--muted-navy);
+  --color-ice: var(--ice);
+  --color-powder: var(--powder);
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -39,29 +39,29 @@
 }
 
 :root {
-  --background: #faf5f6;
+  --background: #f6f8fc;
   --surface: #ffffff;
-  --foreground: #1a0a0f;
+  --foreground: #0b1528;
   --card: #ffffff;
-  --card-foreground: #1a0a0f;
+  --card-foreground: #0b1528;
   --popover: #ffffff;
-  --popover-foreground: #1a0a0f;
-  --primary: #6e1e2e;
-  --primary-hover: #4f1320;
+  --popover-foreground: #0b1528;
+  --primary: #162c52;
+  --primary-hover: #0e1e3b;
   --primary-foreground: #ffffff;
-  --secondary: #f6e6ea;
-  --secondary-foreground: #1a0a0f;
-  --muted: #f6e6ea;
-  --muted-foreground: #634851;
-  --accent: #ebd1d8;
-  --accent-foreground: #1a0a0f;
-  --muted-rose: #8f4a59;
-  --blush: #f6e6ea;
-  --rose: #a85868;
+  --secondary: #e8eef7;
+  --secondary-foreground: #0b1528;
+  --muted: #e8eef7;
+  --muted-foreground: #4a5b76;
+  --accent: #d4e0f2;
+  --accent-foreground: #0b1528;
+  --muted-navy: #3a5480;
+  --ice: #e8eef7;
+  --powder: #c2d3ec;
   --destructive: #b91c1c;
-  --border: #e7d5db;
-  --input: #e7d5db;
-  --ring: #6e1e2e;
+  --border: #d8e2f0;
+  --input: #d8e2f0;
+  --ring: #162c52;
   --radius: 10px;
 }
 
@@ -74,12 +74,45 @@
     @apply font-sans;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-blush selection:text-foreground;
+    @apply bg-background text-foreground antialiased selection:bg-accent selection:text-foreground;
   }
+}
+
+@keyframes heroSlideReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroFloatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-hero-reveal {
+  animation: heroSlideReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-float {
+  animation: heroFloatSlow 5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-hero-reveal,
+  .animate-hero-float {
+    animation: none;
   }
 }
