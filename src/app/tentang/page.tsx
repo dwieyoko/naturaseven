@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   title: "Tentang Natura Seven & PT Tujuh Pilar Mulia",
   description:
     "Tentang Natura Seven (PT Tujuh Pilar Mulia) dari Jogjakarta — produsen resmi suplemen herbal Channa Seven (POM TR263016481), informasi kontak, jam operasional, dan layanan konsultasi.",
+  alternates: {
+    canonical: "/tentang",
+  },
 };
 
 export default function TentangPage() {

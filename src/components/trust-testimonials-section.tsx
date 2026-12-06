@@ -8,6 +8,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/reveal";
+import { YouTubeFacade } from "@/components/youtube-facade";
 import { SITE_CONFIG, TRUST_PILLARS } from "@/data/natura-seven";
 
 const PILLAR_ICONS = [ShieldCheck, Building2, Stamp] as const;
@@ -59,19 +60,13 @@ export function TrustTestimonialsSection() {
             </div>
           </Reveal>
 
-          {/* Authentic YouTube Video Embed */}
+          {/* Authentic YouTube Video Embed (Click-to-Load Facade) */}
           <Reveal delayMs={100} className="lg:col-span-7">
             <div className="overflow-hidden rounded-[10px] border border-navy-royal/45 bg-navy-stage text-surface shadow-[0_18px_42px_-16px_rgba(7,16,32,0.45)]">
-              <div className="aspect-video w-full bg-navy-deep">
-                <iframe
-                  src={SITE_CONFIG.testimonialVideo.embedUrl}
-                  title={SITE_CONFIG.testimonialVideo.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  loading="lazy"
-                  className="size-full border-0"
-                />
-              </div>
+              <YouTubeFacade
+                youtubeId={SITE_CONFIG.testimonialVideo.youtubeId}
+                title={SITE_CONFIG.testimonialVideo.title}
+              />
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-surface/15 bg-navy-deep px-6 py-4">
                 <div>
                   <p className="text-sm font-bold text-surface">

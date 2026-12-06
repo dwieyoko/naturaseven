@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { HeroSection } from "@/components/hero-section";
 import { TrustIndicatorsStrip } from "@/components/trust-indicators-strip";
@@ -12,6 +13,12 @@ import { PartnershipPreviewSection } from "@/components/partnership-preview-sect
 import { ContactFooter } from "@/components/contact-footer";
 import { MobileStickyCta } from "@/components/mobile-sticky-cta";
 import { SITE_CONFIG } from "@/data/natura-seven";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   const productJsonLd = {

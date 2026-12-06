@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   title: "Berita & Referensi",
   description:
     "Artikel, studi kasus, dan referensi terbaru seputar nutrisi albumin ikan gabus (Channa striata), pemulihan alami, dan kesehatan dari Natura Seven.",
+  alternates: {
+    canonical: "/berita",
+  },
 };
 
 export default function BeritaPage() {

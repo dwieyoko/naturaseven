@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   title: "Katalog Produk",
   description:
     "Katalog resmi produk Natura Seven: Channa Seven (Minyak Ikan Gabus) 70 Kapsul @ 400 mg, BPOM POM TR263016481, kandungan albumin 3,4 gr%, aturan konsumsi, dan harga resmi.",
+  alternates: {
+    canonical: "/produk",
+  },
 };
 
 const WHY_CHANNA = [

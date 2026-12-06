@@ -34,6 +34,7 @@ Buka `http://localhost:3000`.
 npm run lint
 npm exec tsc -- --noEmit
 npm run build
+npm run test:e2e
 ```
 
 ## Variabel Lingkungan Opsional
