@@ -139,29 +139,24 @@ async function run() {
       // Home interactive checks
       await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
 
-      // Hero fullwidth + auto-slide check
+      // Hero fullwidth + auto-slide check (Konsep 1 motion slider, 5000ms interval)
       const heroBox = await page.locator('#beranda [role="region"]').boundingBox();
       assert.equal(heroBox?.x, 0);
       assert.equal(heroBox?.width, 1440);
 
       const track = page.locator('[data-testid="hero-slider-track"]');
-      assert.equal(
-        await track.evaluate((el) => el.style.transform),
-        "translateX(0%)"
-      );
-      await page.waitForTimeout(4800);
-      assert.equal(
-        await track.evaluate((el) => el.style.transform),
-        "translateX(-100%)"
-      );
+      assert.equal(await track.getAttribute("data-active-index"), "0");
+      await page.waitForTimeout(5400);
+      assert.equal(await track.getAttribute("data-active-index"), "1");
 
-      // Next / Prev arrows
-      await page.getByRole("button", { name: "Slide berikutnya" }).click();
+      // Next / Prev arrows (desktop Chapter Dock)
+      await page.locator('button[aria-label="Slide berikutnya"]:visible').click();
       await page.waitForTimeout(750);
-      assert.equal(
-        await track.evaluate((el) => el.style.transform),
-        "translateX(-200%)"
-      );
+      assert.equal(await track.getAttribute("data-active-index"), "2");
+
+      await page.locator('button[aria-label="Slide sebelumnya"]:visible').click();
+      await page.waitForTimeout(750);
+      assert.equal(await track.getAttribute("data-active-index"), "1");
 
       // YouTube click-to-load facade check
       assert.equal(

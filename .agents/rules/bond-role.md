@@ -19,10 +19,10 @@ always_on: true
    - **Tema**: Layered Midnight/Royal Luxury Navy (`#071020` → `#102447` → `#1A3668`) dengan micro-aksen Champagne Gold halus (`#D4AF6A`), permukaan terang Soft Porcelain (`#F4F7FC` / `#FFFFFF`), dan Ice Blue (`#DCE7F7`).
    - **Tipografi**: `DM Serif Display` (`weight: 400`, normal/italic, lewat `.font-display` khusus untuk Display `h1` & `h2`) + `DM Sans` (`400–700`, untuk `h3`, CardTitle, Navbar, Button, angka `tabular-nums`, dan teks body). Jangan paksa `font-bold`/`font-extrabold` pada `DM Serif Display`.
    - **Geometri & Ikon**: Radius konsisten `10px` (`rounded-[10px]`) pada komponen UI; **jangan gunakan ikon `Sparkles`**.
-   - **Animasi & Scroll**: Smooth scroll dengan `scroll-padding-top: 84px`, scroll-reveal ringan (`Reveal`), serta Hero Slider fullwidth otomatis (`4500ms`) dengan indikator progress bar dan optimasi fold mobile.
+   - **Animasi & Scroll**: Smooth scroll dengan `scroll-padding-top: 84px`, scroll-reveal ringan (`Reveal`), serta Hero Slider Konsep 1 (*Cinematic Editorial Parallax + Chapter Dock*) berbasis `motion` (`motion/react`) fullwidth otomatis (`5000ms`) dengan *Chapter Progress Pills*, *rolling counter*, dan optimasi fold mobile.
    - **Floating Actions**: WhatsApp di pojok kiri bawah + Back-to-Top di pojok kanan bawah (naik otomatis di atas `MobileStickyCta` pada viewport mobile saat scroll).
 3. **Arsitektur Teknis & Stack**:
-   - Next.js `16.5.0` App Router (`cacheComponents: true`, `partialPrefetching: true`), React `19.3.1`, TypeScript `5`, Tailwind CSS `4.3.3`.
+   - Next.js `16.5.0` App Router (`cacheComponents: true`, `partialPrefetching: true`), React `19.3.1`, TypeScript `5`, Tailwind CSS `4.3.3`, dan `motion` (`motion/react`).
    - `shadcn/ui` berbasis **`@base-ui/react`** (gunakan prop `render={...}`, bukan `asChild` Radix) dan `lucide-react`.
    - Rute aktif: `/`, `/produk`, `/berita`, `/berita/[id]`, `/peringkat`, `/kemitraan`, `/tentang`.
 4. **Integritas Konten & Kualitas**:
