@@ -40,7 +40,7 @@ export default function TentangPage() {
         {/* Hero */}
         <section className="pt-4 pb-10 sm:pt-6 sm:pb-14">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[10px] border border-gold/25 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_24px_54px_-18px_rgba(7,16,32,0.52)]">
+            <div className="rounded-[10px] border border-gold/28 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_24px_54px_-18px_rgba(7,16,32,0.52)]">
               <nav
                 aria-label="Breadcrumb"
                 className="mb-6 flex items-center gap-2 text-xs font-medium text-ice/80"
@@ -128,7 +128,7 @@ export default function TentangPage() {
                   </p>
                 </div>
 
-                <Card className="bg-surface">
+                <Card>
                   <CardContent className="flex flex-col gap-5">
                     <a
                       href={WHATSAPP_PURCHASE_URL}
@@ -202,7 +202,7 @@ export default function TentangPage() {
                       </div>
                     </div>
 
-                    <div className="rounded-[10px] border border-border bg-background p-4">
+                    <div className="glass-light rounded-[10px] border p-4">
                       <p className="flex items-center gap-2 text-xs font-bold text-primary">
                         <ShieldCheck className="size-4" />
                         No. Izin Edar: {SITE_CONFIG.legal.izinEdar}
@@ -217,7 +217,7 @@ export default function TentangPage() {
 
               {/* Form + Map */}
               <div className="flex flex-col gap-6 lg:col-span-7">
-                <Card className="bg-surface">
+                <Card>
                   <CardContent>
                     <h3 className="text-2xl font-extrabold text-foreground">
                       Kirim Pesan
@@ -230,12 +230,12 @@ export default function TentangPage() {
                   </CardContent>
                 </Card>
 
-                <div className="overflow-hidden rounded-[10px] border border-border bg-surface shadow-xs">
+                <div className="glass-light overflow-hidden rounded-[10px] border p-1.5">
                   <iframe
                     src="https://www.google.com/maps?q=Yogyakarta&output=embed"
                     title="Lokasi Kantor Natura Seven Yogyakarta"
                     loading="lazy"
-                    className="h-64 w-full border-0"
+                    className="h-64 w-full rounded-[10px] border-0"
                   />
                 </div>
               </div>

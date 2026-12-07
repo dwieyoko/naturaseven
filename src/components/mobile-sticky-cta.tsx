@@ -27,7 +27,7 @@ export function MobileStickyCta() {
   return (
     <div
       data-slot="mobile-sticky-cta"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-surface/15 bg-navy-deep/95 px-4 py-3 text-surface backdrop-blur-md shadow-[0_-8px_24px_rgba(0,0,0,0.28)] md:hidden"
+      className="glass-floating fixed inset-x-0 bottom-0 z-30 border-t border-gold/25 bg-navy-deep/85 px-4 py-3 text-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_-8px_26px_rgba(0,0,0,0.34)] md:hidden"
     >
       <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
         <div className="flex flex-col leading-tight">

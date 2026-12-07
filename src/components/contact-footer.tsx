@@ -29,7 +29,7 @@ export function ContactFooter() {
           {/* Brand Summary */}
           <div className="flex flex-col gap-4 lg:col-span-5">
             <div className="flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-[10px] border border-gold/30 bg-surface/10 text-gold">
+              <span className="glass-gold flex size-9 items-center justify-center rounded-[10px] border text-gold">
                 <Leaf className="size-4.5" />
               </span>
               <span className="text-xl font-bold tracking-tight text-surface">
@@ -47,8 +47,8 @@ export function ContactFooter() {
             </p>
 
             <Badge
-              variant="outline"
-              className="w-fit border-surface/25 bg-surface/10 text-ice"
+              variant="glass"
+              className="w-fit text-ice"
             >
               <ShieldCheck data-icon="inline-start" />
               No. Izin Edar: {SITE_CONFIG.legal.izinEdar}

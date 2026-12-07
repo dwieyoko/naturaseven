@@ -54,7 +54,7 @@ export function PeluangUsahaView({
         {/* Hero Header */}
         <section className="pt-4 pb-10 sm:pt-6 sm:pb-14">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[10px] border border-gold/25 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_24px_54px_-18px_rgba(7,16,32,0.52)]">
+            <div className="rounded-[10px] border border-gold/28 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_24px_54px_-18px_rgba(7,16,32,0.52)]">
               <nav
                 aria-label="Breadcrumb"
                 className="mb-6 flex items-center gap-2 text-xs font-medium text-ice/80"
@@ -136,36 +136,36 @@ export function PeluangUsahaView({
 
                 {/* Product Anchor Card */}
                 <div className="lg:col-span-5">
-                  <Card className="bg-surface text-foreground shadow-lg">
+                  <Card variant="glass-dark" className="border-gold/30">
                     <CardContent className="flex items-center gap-5">
-                      <div className="relative size-24 shrink-0 rounded-[10px] border border-border bg-background p-2">
+                      <div className="glass-dark relative size-24 shrink-0 rounded-[10px] border border-gold/25 p-2">
                         <Image
                           src={SITE_CONFIG.product.images.cutout}
                           alt={SITE_CONFIG.product.name}
                           fill
                           sizes="96px"
-                          className="object-contain p-1.5"
+                          className="object-contain p-1.5 drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]"
                         />
                       </div>
                       <div className="flex flex-col gap-1">
-                        <span className="text-xs font-bold text-primary">
+                        <span className="text-xs font-bold uppercase tracking-wider text-gold">
                           Produk Utama Kemitraan
                         </span>
-                        <h2 className="text-xl font-bold text-foreground">
+                        <h2 className="text-xl font-bold text-surface">
                           {SITE_CONFIG.product.shortName}
                         </h2>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-xs text-ice/80">
                           {SITE_CONFIG.product.packaging} ·{" "}
                           {SITE_CONFIG.legal.izinEdar}
                         </p>
                         <div className="mt-1 flex flex-wrap items-baseline gap-3 text-xs">
-                          <span className="text-muted-foreground">
+                          <span className="text-ice/80">
                             Normal:{" "}
-                            <strong className="text-foreground">
+                            <strong className="text-surface">
                               {formatRupiah(SITE_CONFIG.product.priceNormal)}
                             </strong>
                           </span>
-                          <span className="font-bold text-primary">
+                          <span className="font-bold text-gold">
                             Mitra:{" "}
                             {formatRupiah(SITE_CONFIG.product.priceMember)}
                           </span>
@@ -196,7 +196,7 @@ export function PeluangUsahaView({
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-              <Card className="bg-surface">
+              <Card>
                 <CardHeader>
                   <Badge variant="mint" className="mb-2">
                     Materi Resmi
@@ -209,10 +209,10 @@ export function PeluangUsahaView({
                     Natura Seven dalam satu dokumen lengkap.
                   </CardDescription>
                 </CardHeader>
-                <CardFooter className="mt-auto bg-background/60">
+                <CardFooter className="mt-auto">
                   <Button
                     variant="outline"
-                    className="w-full bg-surface"
+                    className="w-full"
                     render={
                       <a
                         href={SITE_CONFIG.links.marketingPlanPdf}
@@ -227,7 +227,7 @@ export function PeluangUsahaView({
                 </CardFooter>
               </Card>
 
-              <Card className="bg-surface">
+              <Card>
                 <CardHeader>
                   <Badge variant="secondary" className="mb-2">
                     Panduan
@@ -240,10 +240,10 @@ export function PeluangUsahaView({
                     tips membangun jaringan yang sehat.
                   </CardDescription>
                 </CardHeader>
-                <CardFooter className="mt-auto bg-background/60">
+                <CardFooter className="mt-auto">
                   <Button
                     variant="outline"
-                    className="w-full bg-surface"
+                    className="w-full"
                     render={
                       <a
                         href={SITE_CONFIG.links.partnerGuidePdf}
@@ -258,7 +258,7 @@ export function PeluangUsahaView({
                 </CardFooter>
               </Card>
 
-              <Card className="bg-surface">
+              <Card>
                 <CardHeader>
                   <Badge variant="mint" className="mb-2">
                     Edukasi Online
@@ -271,10 +271,10 @@ export function PeluangUsahaView({
                     secara berkala bersama tim Natura Seven.
                   </CardDescription>
                 </CardHeader>
-                <CardFooter className="mt-auto bg-background/60">
+                <CardFooter className="mt-auto">
                   <Button
                     variant="outline"
-                    className="w-full bg-surface"
+                    className="w-full"
                     render={
                       <a
                         href={SITE_CONFIG.links.zoomAgenda}
@@ -295,7 +295,7 @@ export function PeluangUsahaView({
         {/* Paket Bergabung */}
         <section
           id="paket-kemitraan"
-          className="scroll-mt-24 bg-secondary/45 py-16 sm:py-24"
+          className="scroll-mt-24 border-y border-white/60 bg-ice/35 backdrop-blur-xs py-16 sm:py-24"
         >
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
@@ -315,10 +315,11 @@ export function PeluangUsahaView({
               {PARTNERSHIP_PACKAGES.map((pkg) => (
                 <Card
                   key={pkg.id}
+                  variant={pkg.featured ? "solid" : "glass"}
                   className={
                     pkg.featured
-                      ? "border-gold/30 bg-navy-stage text-surface shadow-[0_20px_48px_-14px_rgba(7,16,32,0.52)]"
-                      : "bg-surface"
+                      ? "border-gold/35 bg-navy-stage text-surface shadow-[inset_0_1px_0_rgba(255,244,214,0.2),0_22px_50px_-16px_rgba(7,16,32,0.55)]"
+                      : undefined
                   }
                 >
                   <CardHeader className="pb-2">
@@ -410,8 +411,8 @@ export function PeluangUsahaView({
                   <CardFooter
                     className={
                       pkg.featured
-                        ? "border-surface/15 bg-surface/5 flex flex-col sm:flex-row gap-3"
-                        : "bg-background/60 flex flex-col sm:flex-row gap-3"
+                        ? "border-white/15 bg-white/6 backdrop-blur-xs flex flex-col sm:flex-row gap-3"
+                        : "flex flex-col sm:flex-row gap-3"
                     }
                   >
                     <Button
@@ -438,7 +439,7 @@ export function PeluangUsahaView({
                       className={
                         pkg.featured
                           ? "w-full sm:w-auto border-primary-foreground/35 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
-                          : "w-full sm:w-auto bg-surface"
+                          : "w-full sm:w-auto"
                       }
                       render={
                         <TrackedAnchor
@@ -502,7 +503,7 @@ export function PeluangUsahaView({
 
             <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
               {PARTNERSHIP_STEPS.map((item) => (
-                <Card key={item.step} className="bg-surface">
+                <Card key={item.step} className="hover:-translate-y-0.5">
                   <CardHeader className="pb-2">
                     <span className="inline-flex size-10 items-center justify-center rounded-[10px] bg-primary text-sm font-extrabold text-primary-foreground shadow-xs">
                       0{item.step}

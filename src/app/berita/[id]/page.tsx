@@ -108,7 +108,7 @@ export default async function BeritaDetailPage({
                 />
               </div>
 
-              <div className="mt-8 rounded-[10px] border border-border bg-surface p-6 sm:p-8">
+              <div className="glass-light mt-8 rounded-[10px] border p-6 sm:p-8">
                 <p className="text-base leading-relaxed text-foreground sm:text-lg">
                   {article.excerpt}
                 </p>
@@ -146,7 +146,7 @@ export default async function BeritaDetailPage({
 
             {/* Sidebar */}
             <aside className="flex flex-col gap-5 lg:col-span-4">
-              <Card className="bg-surface">
+              <Card>
                 <CardContent className="flex flex-col gap-4">
                   <p className="text-sm font-extrabold text-foreground">
                     Informasi Artikel
@@ -175,7 +175,10 @@ export default async function BeritaDetailPage({
                 </CardContent>
               </Card>
 
-              <Card className="border-navy-royal/45 bg-navy-stage text-surface shadow-lg">
+              <Card
+                variant="solid"
+                className="border-gold/25 bg-navy-stage text-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_18px_40px_-16px_rgba(7,16,32,0.5)]"
+              >
                 <CardContent className="flex flex-col gap-3">
                   <p className="text-base font-extrabold text-surface">
                     Punya pertanyaan tentang artikel ini?
@@ -210,7 +213,7 @@ export default async function BeritaDetailPage({
             </h2>
             <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
               {related.map((item) => (
-                <Card key={item.id} className="bg-surface">
+                <Card key={item.id} className="hover:-translate-y-0.5">
                   <CardContent className="flex flex-col gap-2">
                     <div className="flex items-center justify-between text-xs text-muted-foreground">
                       <Badge variant="mint">{item.category}</Badge>

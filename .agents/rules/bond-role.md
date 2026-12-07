@@ -16,7 +16,7 @@ always_on: true
    - Konversi sekunder: pengenalan dan pendaftaran kemitraan (`/peringkat`, `/kemitraan`, portal `https://app.naturaseven.com`).
    - Tanpa keranjang belanja, sistem checkout, akun pembeli baru, atau payment gateway.
 2. **Design System Aktif (Mengalahkan draft lama di guide)**:
-   - **Tema**: Layered Midnight/Royal Luxury Navy (`#071020` → `#102447` → `#1A3668`) dengan micro-aksen Champagne Gold halus (`#D4AF6A`), permukaan terang Soft Porcelain (`#F4F7FC` / `#FFFFFF`), dan Ice Blue (`#DCE7F7`).
+   - **Tema**: Layered Midnight/Royal Luxury Navy (`#071020` → `#102447` → `#1A3668`) dengan micro-aksen Champagne Gold halus (`#D4AF6A`), permukaan terang Soft Porcelain (`#F4F7FC` / `#FFFFFF` + `.bg-ambient-porcelain`), dan Ice Blue (`#DCE7F7`), dipadukan dengan sistem **Crisp Editorial Glass** (`.glass-light`, `.glass-dark`, `.glass-gold`, `.glass-floating`, `.glass-modal`, dan fallback `@media (prefers-reduced-transparency: reduce)`).
    - **Tipografi**: `DM Serif Display` (`weight: 400`, normal/italic, lewat `.font-display` khusus untuk Display `h1` & `h2`) + `DM Sans` (`400–700`, untuk `h3`, CardTitle, Navbar, Button, angka `tabular-nums`, dan teks body). Jangan paksa `font-bold`/`font-extrabold` pada `DM Serif Display`.
    - **Geometri & Ikon**: Radius konsisten `10px` (`rounded-[10px]`) pada komponen UI; **jangan gunakan ikon `Sparkles`**.
    - **Animasi & Scroll**: Smooth scroll dengan `scroll-padding-top: 84px`, scroll-reveal ringan (`Reveal`), serta Hero Slider Konsep 1 (*Cinematic Editorial Parallax + Chapter Dock*) berbasis `motion` (`motion/react`) fullwidth otomatis (`5000ms`) dengan *Chapter Progress Pills*, *rolling counter*, dan optimasi fold mobile.

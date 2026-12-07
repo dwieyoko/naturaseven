@@ -66,7 +66,7 @@ export function BeritaCatalog() {
               aria-label="Cari artikel"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="rounded-[10px] bg-surface pl-10"
+              className="rounded-[10px] pl-10"
             />
           </div>
         </div>
@@ -81,8 +81,8 @@ export function BeritaCatalog() {
               className={cn(
                 "rounded-[10px] border px-4 py-1.5 text-xs font-bold transition-colors",
                 activeCategory === cat
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-surface text-muted-foreground hover:text-foreground"
+                  ? "border-primary bg-primary text-primary-foreground shadow-xs"
+                  : "glass-light border text-muted-foreground hover:text-primary"
               )}
             >
               {cat}
@@ -92,7 +92,7 @@ export function BeritaCatalog() {
 
         {/* Articles Grid */}
         {filtered.length === 0 ? (
-          <div className="mt-10 rounded-[10px] border border-border bg-surface p-10 text-center">
+          <div className="glass-light mt-10 rounded-[10px] border p-10 text-center">
             <p className="text-base font-bold text-foreground">
               Artikel tidak ditemukan
             </p>
@@ -105,7 +105,7 @@ export function BeritaCatalog() {
             {filtered.map((article) => (
               <Card
                 key={article.id}
-                className="overflow-hidden bg-surface pt-0 transition-shadow duration-200 hover:shadow-[0_12px_28px_-12px_rgba(22,44,82,0.16)]"
+                className="overflow-hidden pt-0 hover:-translate-y-0.5"
               >
                 <div className="relative aspect-[16/10] w-full bg-secondary">
                   <Image

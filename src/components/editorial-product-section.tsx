@@ -17,7 +17,7 @@ export function EditorialProductSection() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Editorial Studio Photography */}
           <Reveal className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[10px] border border-surface/20 bg-navy-deep shadow-[0_20px_48px_-14px_rgba(0,0,0,0.45)]">
+            <div className="glass-dark overflow-hidden rounded-[10px] border">
               <div className="relative aspect-[4/4.2] w-full">
                 <Image
                   src={SITE_CONFIG.product.images.hero}
@@ -27,11 +27,11 @@ export function EditorialProductSection() {
                   className="object-cover object-center"
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-surface/15 bg-navy-deep px-6 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 bg-navy-deep/75 px-6 py-4 backdrop-blur-md">
                 <span className="text-sm font-bold text-surface">
                   {SITE_CONFIG.product.name}
                 </span>
-                <span className="rounded-[10px] border border-gold/30 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
+                <span className="glass-gold rounded-[10px] border px-3 py-1 text-xs font-semibold text-gold">
                   {SITE_CONFIG.legal.izinEdar}
                 </span>
               </div>
@@ -62,7 +62,7 @@ export function EditorialProductSection() {
             </p>
 
             <div className="mt-6 grid w-full gap-3 sm:grid-cols-2">
-              <div className="flex items-start gap-2.5 rounded-[10px] border border-surface/20 bg-surface/10 p-4">
+              <div className="glass-dark flex items-start gap-2.5 rounded-[10px] border p-4">
                 <CheckCircle2 className="mt-0.5 size-4.5 shrink-0 text-powder" />
                 <div>
                   <p className="text-sm font-bold text-surface">
@@ -74,7 +74,7 @@ export function EditorialProductSection() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 rounded-[10px] border border-surface/20 bg-surface/10 p-4">
+              <div className="glass-dark flex items-start gap-2.5 rounded-[10px] border p-4">
                 <CheckCircle2 className="mt-0.5 size-4.5 shrink-0 text-powder" />
                 <div>
                   <p className="text-sm font-bold text-surface">

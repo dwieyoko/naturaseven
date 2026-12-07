@@ -82,8 +82,8 @@ export function ProductInfoDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex items-center gap-4 rounded-[10px] border border-border bg-background p-4">
-          <div className="relative size-18 shrink-0 rounded-[10px] bg-surface border border-border p-1.5">
+        <div className="glass-light flex items-center gap-4 rounded-[10px] border p-4">
+          <div className="relative size-18 shrink-0 rounded-[10px] border border-white/80 bg-white/80 p-1.5 backdrop-blur-xs">
             <Image
               src={SITE_CONFIG.product.images.cutout}
               alt={SITE_CONFIG.product.name}

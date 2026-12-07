@@ -37,7 +37,7 @@ export function TrustTestimonialsSection() {
               {TRUST_PILLARS.map((pillar, idx) => {
                 const Icon = PILLAR_ICONS[idx] ?? ShieldCheck;
                 return (
-                  <Card key={pillar.label} size="sm" className="bg-surface">
+                  <Card key={pillar.label} size="sm">
                     <CardContent className="flex items-start gap-3.5">
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-primary text-primary-foreground shadow-xs">
                         <Icon className="size-5" />
@@ -62,12 +62,12 @@ export function TrustTestimonialsSection() {
 
           {/* Authentic YouTube Video Embed (Click-to-Load Facade) */}
           <Reveal delayMs={100} className="lg:col-span-7">
-            <div className="overflow-hidden rounded-[10px] border border-navy-royal/45 bg-navy-stage text-surface shadow-[0_18px_42px_-16px_rgba(7,16,32,0.45)]">
+            <div className="overflow-hidden rounded-[10px] border border-white/18 bg-navy-stage text-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_20px_46px_-16px_rgba(7,16,32,0.48)]">
               <YouTubeFacade
                 youtubeId={SITE_CONFIG.testimonialVideo.youtubeId}
                 title={SITE_CONFIG.testimonialVideo.title}
               />
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-surface/15 bg-navy-deep px-6 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 bg-navy-deep/78 px-6 py-4 backdrop-blur-md">
                 <div>
                   <p className="text-sm font-bold text-surface">
                     {SITE_CONFIG.testimonialVideo.title}

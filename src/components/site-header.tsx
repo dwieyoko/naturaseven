@@ -61,10 +61,10 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-200 border-b text-surface",
+        "glass-floating sticky top-0 z-40 w-full transition-all duration-200 border-b text-surface",
         scrolled
-          ? "bg-navy-deep/98 backdrop-blur-md border-surface/15 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.5)]"
-          : "bg-navy-deep border-surface/10"
+          ? "bg-navy-deep/88 border-gold/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_12px_32px_-12px_rgba(0,0,0,0.58)]"
+          : "bg-navy-deep/80 border-gold/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
       )}
     >
       <div className="mx-auto flex h-18 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -92,8 +92,9 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
                     render={<Link href={item.href} />}
                     className={cn(
                       navigationMenuTriggerStyle(),
-                      "rounded-[10px] bg-transparent px-4 text-sm font-semibold text-ice/80 hover:bg-surface/10 hover:text-surface focus:bg-surface/15 focus:text-surface",
-                      isActive && "bg-surface/15 text-surface font-bold"
+                      "rounded-[10px] bg-transparent px-4 text-sm font-semibold text-ice/80 hover:bg-white/10 hover:text-surface focus:bg-white/15 focus:text-surface",
+                      isActive &&
+                        "border border-gold/35 bg-gold/15 text-surface font-bold shadow-[inset_0_1px_0_rgba(255,244,214,0.2)]"
                     )}
                   >
                     {item.label}
@@ -164,7 +165,7 @@ export function SiteHeader({ activePath = "/" }: SiteHeaderProps) {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-[86vw] max-w-sm border-surface/15 bg-navy-deep p-0 text-surface"
+              className="glass-floating w-[86vw] max-w-sm border-gold/20 bg-navy-deep/88 p-0 text-surface"
             >
               <SheetHeader className="border-b border-surface/15 px-6 py-5 text-left">
                 <SheetTitle className="text-lg font-bold tracking-tight text-surface">

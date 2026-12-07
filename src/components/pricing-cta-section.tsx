@@ -18,14 +18,14 @@ export function PricingCtaSection() {
     <section id="harga" className="scroll-mt-24 py-18 sm:py-24">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="overflow-hidden rounded-[10px] border border-gold/25 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[0_24px_54px_-18px_rgba(7,16,32,0.52)]">
+          <div className="overflow-hidden rounded-[10px] border border-gold/28 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_24px_54px_-18px_rgba(7,16,32,0.52)]">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left Product Cutout Stage */}
             <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-sm rounded-[10px] border border-surface/20 bg-surface p-6 text-foreground shadow-lg">
+              <div className="glass-dark relative mx-auto max-w-sm rounded-[10px] border border-gold/30 p-6 text-surface">
                 <div className="flex items-center justify-between gap-2">
-                  <Badge variant="mint">{SITE_CONFIG.product.packaging}</Badge>
-                  <span className="text-xs font-semibold text-muted-foreground">
+                  <Badge variant="glass-gold">{SITE_CONFIG.product.packaging}</Badge>
+                  <span className="text-xs font-semibold text-ice/85">
                     {SITE_CONFIG.legal.izinEdar}
                   </span>
                 </div>
@@ -36,12 +36,12 @@ export function PricingCtaSection() {
                     alt="Kemasan resmi Channa Seven 70 kapsul"
                     fill
                     sizes="(max-width: 1024px) 100vw, 35vw"
-                    className="object-contain"
+                    className="object-contain drop-shadow-[0_22px_34px_rgba(0,0,0,0.55)]"
                   />
                 </div>
 
-                <p className="text-center text-xs text-muted-foreground">
-                  Produk resmi <strong className="text-foreground">{SITE_CONFIG.company}</strong>{" "}
+                <p className="text-center text-xs text-ice/80">
+                  Produk resmi <strong className="text-surface">{SITE_CONFIG.company}</strong>{" "}
                   dengan segel hologram keaslian.
                 </p>
               </div>
@@ -69,7 +69,7 @@ export function PricingCtaSection() {
 
               {/* Transparent Dual Price Cards */}
               <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-[10px] border border-surface bg-surface p-6 text-foreground shadow-xs">
+                <div className="glass-modal rounded-[10px] border p-6 text-foreground">
                   <p className="text-xs font-bold uppercase tracking-wider text-primary">
                     Harga Konsumen (Normal)
                   </p>
@@ -81,7 +81,7 @@ export function PricingCtaSection() {
                   </p>
                 </div>
 
-                <div className="rounded-[10px] border border-surface/20 bg-surface/10 p-6 text-surface">
+                <div className="glass-dark rounded-[10px] border border-gold/30 p-6 text-surface">
                   <p className="text-xs font-bold uppercase tracking-wider text-ice/80">
                     Harga Khusus Mitra
                   </p>

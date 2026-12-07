@@ -53,13 +53,13 @@ export function NutritionBentoSection() {
             const Icon = NUTRIENT_ICONS[idx] ?? Droplets;
             return (
               <Reveal key={item.id} delayMs={idx * 70} className="h-full">
-                <Card className="h-full justify-between border-border/90 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-12px_rgba(7,16,32,0.2)]">
+                <Card className="h-full justify-between hover:-translate-y-0.5">
                   <CardHeader className="pb-2">
                     <div className="mb-3 flex items-center justify-between gap-2">
                       <span className="flex size-11 items-center justify-center rounded-[10px] bg-primary text-primary-foreground shadow-xs">
                         <Icon className="size-5" />
                       </span>
-                      <span className="rounded-[10px] border border-border bg-secondary/75 px-3 py-1 text-xs font-semibold text-primary">
+                      <span className="rounded-[10px] border border-white/85 bg-white/75 px-3 py-1 text-xs font-semibold text-primary backdrop-blur-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
                         {item.measure}
                       </span>
                     </div>
@@ -84,9 +84,9 @@ export function NutritionBentoSection() {
         {/* Bottom 2-column Asymmetric Navy Bento Pair */}
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
           <Reveal delayMs={60} className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-between rounded-[10px] border border-navy-royal/45 bg-navy-stage-alt p-7 text-surface sm:p-9 shadow-[0_14px_34px_-14px_rgba(7,16,32,0.42)]">
+            <div className="flex h-full flex-col justify-between rounded-[10px] border border-white/15 bg-navy-stage-alt p-7 text-surface sm:p-9 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_38px_-14px_rgba(7,16,32,0.48)]">
               <div>
-                <span className="flex size-11 items-center justify-center rounded-[10px] border border-gold/30 bg-surface/10 text-gold">
+                <span className="glass-gold flex size-11 items-center justify-center rounded-[10px] border text-gold">
                   <Leaf className="size-5" />
                 </span>
                 <h3 className="font-display mt-5 text-2xl text-surface sm:text-3xl">
@@ -111,7 +111,7 @@ export function NutritionBentoSection() {
           </Reveal>
 
           <Reveal delayMs={140} className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-between rounded-[10px] border border-gold/25 bg-navy-stage p-7 text-surface sm:p-9 shadow-[0_14px_34px_-14px_rgba(7,16,32,0.45)]">
+            <div className="flex h-full flex-col justify-between rounded-[10px] border border-gold/28 bg-navy-stage p-7 text-surface sm:p-9 shadow-[inset_0_1px_0_rgba(255,244,214,0.18),0_16px_38px_-14px_rgba(7,16,32,0.5)]">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-gold">
                   {SITE_CONFIG.product.shortName} · {SITE_CONFIG.product.packaging}

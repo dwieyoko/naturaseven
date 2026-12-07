@@ -11,7 +11,7 @@ export function ProductCompositionSection() {
   return (
     <section
       id="komposisi"
-      className="scroll-mt-24 bg-secondary/45 py-18 sm:py-24"
+      className="scroll-mt-24 border-y border-white/60 bg-ice/35 backdrop-blur-xs py-18 sm:py-24"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -31,7 +31,10 @@ export function ProductCompositionSection() {
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Structured Spec Ledger */}
-          <Card className="lg:col-span-4 border-navy-royal/45 bg-navy-stage text-surface shadow-[0_14px_34px_-14px_rgba(11,21,40,0.45)]">
+          <Card
+            variant="solid"
+            className="lg:col-span-4 border-gold/25 bg-navy-stage text-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_38px_-14px_rgba(11,21,40,0.48)]"
+          >
             <CardContent className="flex flex-col gap-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-ice/80">
@@ -82,7 +85,7 @@ export function ProductCompositionSection() {
           {/* Interactive Tabs Panel */}
           <div className="lg:col-span-8">
             <Tabs defaultValue="manfaat" className="w-full">
-              <TabsList className="h-auto w-full flex-wrap justify-start gap-1 bg-surface p-1.5 sm:w-fit">
+              <TabsList className="h-auto w-full flex-wrap justify-start gap-1 sm:w-fit">
                 <TabsTrigger value="manfaat">9 Manfaat Utama</TabsTrigger>
                 <TabsTrigger value="mekanisme">Mekanisme Kerja</TabsTrigger>
                 <TabsTrigger value="legalitas">
@@ -91,7 +94,7 @@ export function ProductCompositionSection() {
               </TabsList>
 
               <TabsContent value="manfaat" className="mt-4">
-                <Card className="bg-surface">
+                <Card>
                   <CardContent>
                     <p className="text-sm font-bold text-foreground">
                       Sembilan dukungan manfaat Channa Seven:
@@ -112,7 +115,7 @@ export function ProductCompositionSection() {
               </TabsContent>
 
               <TabsContent value="mekanisme" className="mt-4">
-                <Card className="bg-surface">
+                <Card>
                   <CardContent className="flex flex-col gap-5">
                     <div className="flex items-start gap-3">
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-secondary text-primary">
@@ -139,7 +142,7 @@ export function ProductCompositionSection() {
               </TabsContent>
 
               <TabsContent value="legalitas" className="mt-4">
-                <Card className="bg-surface">
+                <Card>
                   <CardContent className="flex flex-col gap-5">
                     <div className="flex items-start gap-3">
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-secondary text-primary">

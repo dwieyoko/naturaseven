@@ -121,29 +121,29 @@ export default function ProdukPage() {
                 </div>
 
                 <div className="lg:col-span-5">
-                  <Card className="bg-surface text-foreground shadow-lg">
+                  <Card variant="glass-dark" className="border-gold/30">
                     <CardContent className="flex items-center gap-5">
-                      <div className="relative size-28 shrink-0 rounded-[10px] border border-border bg-background p-2">
+                      <div className="glass-dark relative size-28 shrink-0 rounded-[10px] border border-gold/25 p-2">
                         <Image
                           src={SITE_CONFIG.product.images.cutout}
                           alt={SITE_CONFIG.product.name}
                           fill
                           priority
                           sizes="112px"
-                          className="object-contain p-1.5"
+                          className="object-contain p-1.5 drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]"
                         />
                       </div>
                       <div>
-                        <p className="text-xs font-bold text-primary">
+                        <p className="text-xs font-bold uppercase tracking-wider text-gold">
                           Produk Unggulan
                         </p>
-                        <h2 className="mt-0.5 text-lg font-extrabold text-foreground">
+                        <h2 className="mt-0.5 text-lg font-extrabold text-surface">
                           {SITE_CONFIG.product.name}
                         </h2>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-xs text-ice/80">
                           {SITE_CONFIG.product.packaging}
                         </p>
-                        <p className="mt-2 text-2xl font-extrabold text-primary tabular-nums">
+                        <p className="mt-2 text-2xl font-extrabold text-surface tabular-nums">
                           {formatRupiah(SITE_CONFIG.product.priceNormal)}
                         </p>
                       </div>
@@ -173,7 +173,7 @@ export default function ProdukPage() {
               {WHY_CHANNA.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <Card key={item.title} className="bg-surface">
+                  <Card key={item.title} className="hover:-translate-y-0.5">
                     <CardHeader className="pb-2">
                       <span className="flex size-11 items-center justify-center rounded-[10px] bg-primary text-primary-foreground shadow-xs">
                         <Icon className="size-5" />

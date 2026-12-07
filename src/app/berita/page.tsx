@@ -87,20 +87,20 @@ export default function BeritaPage() {
                 </div>
 
                 <div className="lg:col-span-5">
-                  <Card className="bg-surface text-foreground shadow-lg">
+                  <Card variant="glass-dark" className="border-gold/30">
                     <CardContent className="flex flex-col gap-3">
-                      <Badge variant="mint">Artikel Terbaru</Badge>
-                      <h2 className="font-sans text-xl font-bold leading-snug text-foreground">
+                      <Badge variant="glass-gold">Artikel Terbaru</Badge>
+                      <h2 className="font-sans text-xl font-bold leading-snug text-surface">
                         {featured.title}
                       </h2>
-                      <p className="text-sm leading-relaxed text-muted-foreground">
+                      <p className="text-sm leading-relaxed text-ice/85">
                         {featured.excerpt}
                       </p>
-                      <div className="flex items-center justify-between pt-2 text-xs text-muted-foreground">
+                      <div className="flex items-center justify-between pt-2 text-xs text-ice/75">
                         <span>{featured.author}</span>
                         <Link
                           href={`/berita/${featured.id}`}
-                          className="inline-flex items-center gap-1 font-bold text-primary hover:underline"
+                          className="inline-flex items-center gap-1 font-bold text-gold hover:text-surface hover:underline"
                         >
                           Baca sekarang
                           <ArrowUpRight className="size-3.5" />

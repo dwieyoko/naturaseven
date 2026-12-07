@@ -69,7 +69,7 @@ function formatJoinedDate(iso?: string): string {
 export function LeaderboardTabs() {
   return (
     <Tabs defaultValue="top-sponsors" className="w-full">
-      <TabsList className="h-auto w-full flex-wrap justify-start gap-1.5 bg-surface p-2 sm:w-fit">
+      <TabsList className="h-auto w-full flex-wrap justify-start gap-1.5 p-2 sm:w-fit">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           return (
@@ -85,7 +85,7 @@ export function LeaderboardTabs() {
         const rows = LEADERBOARD_SNAPSHOT[tab.key];
         return (
           <TabsContent key={tab.key} value={tab.key} className="mt-4">
-            <Card className="bg-surface">
+            <Card>
               <CardContent className="p-0">
                 {rows.length === 0 ? (
                   <div className="p-10 text-center">
@@ -98,11 +98,11 @@ export function LeaderboardTabs() {
                     </p>
                   </div>
                 ) : (
-                  <div className="divide-y divide-border">
+                  <div className="divide-y divide-border/70">
                     {rows.map((row) => (
                       <div
                         key={`${tab.key}-${row.rank}-${row.member_id}`}
-                        className="flex items-center justify-between gap-4 px-6 py-4"
+                        className="flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-white/45"
                       >
                         <div className="flex items-center gap-4 min-w-0">
                           <span

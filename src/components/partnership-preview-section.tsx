@@ -28,7 +28,7 @@ export function PartnershipPreviewSection() {
               <Button
                 variant="outline"
                 size="lg"
-                className="bg-surface"
+                className="glass-light glass-light-interactive"
                 render={
                   <TrackedNextLink
                     eventName="partnership_click"
@@ -50,8 +50,8 @@ export function PartnershipPreviewSection() {
                 key={pkg.id}
                 className={
                   pkg.featured
-                    ? "flex flex-col justify-between rounded-[10px] border border-gold/30 bg-navy-stage p-6 text-surface shadow-[0_16px_38px_-14px_rgba(7,16,32,0.45)]"
-                    : "flex flex-col justify-between rounded-[10px] border border-border bg-surface p-6 shadow-[0_4px_18px_-8px_rgba(7,16,32,0.1)]"
+                    ? "flex flex-col justify-between rounded-[10px] border border-gold/35 bg-navy-stage p-6 text-surface shadow-[inset_0_1px_0_rgba(255,244,214,0.2),0_18px_40px_-14px_rgba(7,16,32,0.5)]"
+                    : "glass-light glass-light-interactive flex flex-col justify-between rounded-[10px] border p-6"
                 }
               >
                 <div>

@@ -43,7 +43,7 @@ export function ProductCatalogView() {
           <div
             role="group"
             aria-label="Filter kategori produk"
-            className="inline-flex w-fit items-center gap-1 rounded-[10px] border border-border bg-surface p-1.5"
+            className="glass-light inline-flex w-fit items-center gap-1 rounded-[10px] border p-1.5"
           >
             {FILTERS.map((item) => (
               <button
@@ -63,7 +63,7 @@ export function ProductCatalogView() {
           </div>
         </div>
 
-        <Card className="mt-8 overflow-hidden bg-surface p-0">
+        <Card className="mt-8 overflow-hidden p-0">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Image Column */}
             <div className="relative bg-navy-stage p-6 text-surface sm:p-10 lg:col-span-5 flex flex-col items-center justify-center">
@@ -102,7 +102,7 @@ export function ProductCatalogView() {
                   {SITE_CONFIG.product.summary}
                 </p>
 
-                <dl className="mt-6 grid gap-3 rounded-[10px] border border-border bg-background p-4 text-xs sm:grid-cols-2 sm:text-sm">
+                <dl className="glass-light mt-6 grid gap-3 rounded-[10px] border p-4 text-xs sm:grid-cols-2 sm:text-sm">
                   <div>
                     <dt className="font-semibold text-muted-foreground">
                       Komposisi

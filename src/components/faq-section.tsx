@@ -76,7 +76,7 @@ export function FaqSection({
           </div>
         </Reveal>
 
-        <div className="mt-10 rounded-[10px] border border-surface/15 bg-surface px-6 text-foreground sm:px-8 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.45)]">
+        <div className="glass-modal mt-10 rounded-[10px] border px-6 text-foreground sm:px-8">
           <Accordion>
             {items.map((faq, index) => (
               <AccordionItem key={faq.question} value={`item-${index}`}>

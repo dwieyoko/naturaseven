@@ -71,7 +71,7 @@ export function FloatingActions() {
           })
         }
         className={cn(
-          "fixed left-4 z-40 flex size-12 items-center justify-center rounded-[10px] border border-surface/25 bg-[#1FA855] text-white shadow-[0_12px_28px_-6px_rgba(11,21,40,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#199148] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:left-6",
+          "fixed left-4 z-40 flex size-12 items-center justify-center rounded-[10px] border border-white/35 bg-[#1FA855] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_12px_28px_-6px_rgba(11,21,40,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#199148] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:left-6",
           bottomOffsetClass
         )}
       >
@@ -88,7 +88,7 @@ export function FloatingActions() {
         aria-hidden={!showBackToTop}
         tabIndex={showBackToTop ? 0 : -1}
         className={cn(
-          "fixed right-4 z-40 flex size-12 items-center justify-center rounded-[10px] border border-surface/25 bg-navy-stage text-surface shadow-[0_12px_28px_-6px_rgba(11,21,40,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:right-6",
+          "glass-floating fixed right-4 z-40 flex size-12 items-center justify-center rounded-[10px] border border-gold/30 text-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/65 hover:bg-navy-deep/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:right-6",
           bottomOffsetClass,
           showBackToTop
             ? "pointer-events-auto translate-y-0 opacity-100"

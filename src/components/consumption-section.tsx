@@ -28,9 +28,12 @@ export function ConsumptionSection() {
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           {CONSUMPTION_STEPS.map((item, idx) => (
             <Reveal key={item.step} delayMs={idx * 80} className="h-full">
-              <Card className="h-full border-surface/15 bg-surface/10 text-surface shadow-none ring-0 transition-transform duration-200 hover:-translate-y-0.5">
+              <Card
+                variant="glass-dark"
+                className="h-full transition-transform duration-200 hover:-translate-y-0.5 hover:border-gold/35"
+              >
                 <CardHeader className="pb-2">
-                  <span className="inline-flex size-10 items-center justify-center rounded-[10px] border border-gold/40 bg-gold/15 text-sm font-bold text-gold">
+                  <span className="glass-gold inline-flex size-10 items-center justify-center rounded-[10px] border text-sm font-bold text-gold">
                     {item.step}
                   </span>
                   <CardTitle className="font-sans pt-2 text-xl font-bold text-surface">
@@ -47,8 +50,8 @@ export function ConsumptionSection() {
           ))}
         </div>
 
-        <div className="mt-6 flex items-start gap-3.5 rounded-[10px] border border-surface/20 bg-navy-deep/75 p-5 sm:p-6">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-surface/10 text-ice">
+        <div className="glass-dark mt-6 flex items-start gap-3.5 rounded-[10px] border border-gold/25 p-5 sm:p-6">
+          <span className="glass-gold flex size-9 shrink-0 items-center justify-center rounded-[10px] border text-gold">
             <Info className="size-4.5" />
           </span>
           <div className="text-sm leading-relaxed">

@@ -13,11 +13,8 @@ export default function NotFound() {
       <SiteHeader />
       <main className="flex flex-1 items-center py-16 sm:py-24">
         <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8 w-full">
-          <div className="rounded-[10px] border border-gold/25 bg-navy-stage p-8 text-center text-surface sm:p-14 shadow-[0_24px_54px_-18px_rgba(7,16,32,0.52)]">
-            <Badge
-              variant="outline"
-              className="border-gold/40 bg-gold/10 text-gold"
-            >
+          <div className="rounded-[10px] border border-gold/28 bg-navy-stage p-8 text-center text-surface sm:p-14 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_24px_54px_-18px_rgba(7,16,32,0.52)]">
+            <Badge variant="glass-gold">
               Error 404 · {SITE_CONFIG.brand}
             </Badge>
 

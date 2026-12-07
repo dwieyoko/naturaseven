@@ -136,7 +136,7 @@ function HeroVisualStage({
             opacity: { duration: 0.45, delay: 0.2 },
             y: { duration: 4.5, repeat: Infinity, ease: "easeInOut" },
           }}
-          className="hidden sm:block absolute top-4 right-2 rounded-[10px] border border-gold/35 bg-surface/95 px-4 py-2.5 text-foreground shadow-[0_14px_32px_-8px_rgba(0,0,0,0.4)]"
+          className="glass-modal hidden sm:block absolute top-4 right-2 rounded-[10px] border border-gold/40 px-4 py-2.5 text-foreground"
         >
           <p className="text-[11px] font-medium text-muted-foreground">
             {slide.topCallout.label}
@@ -153,7 +153,7 @@ function HeroVisualStage({
             opacity: { duration: 0.45, delay: 0.3 },
             y: { duration: 5, repeat: Infinity, ease: "easeInOut" },
           }}
-          className="hidden sm:block absolute bottom-4 left-2 rounded-[10px] border border-border bg-surface/95 px-4 py-2.5 text-foreground shadow-[0_14px_32px_-8px_rgba(0,0,0,0.4)]"
+          className="glass-modal hidden sm:block absolute bottom-4 left-2 rounded-[10px] border px-4 py-2.5 text-foreground"
         >
           <p className="text-[11px] font-medium text-muted-foreground">
             {slide.bottomCallout.label}
@@ -174,7 +174,7 @@ function HeroVisualStage({
         transition={{ duration: 0.65, ease: EASE_LUXURY }}
         className="w-full max-w-[238px] sm:max-w-[380px] lg:max-w-[440px]"
       >
-        <div className="rounded-[10px] border border-gold/30 bg-surface/8 p-3 sm:p-5 backdrop-blur-xs shadow-[0_24px_52px_-16px_rgba(0,0,0,0.5)]">
+        <div className="glass-dark rounded-[10px] border border-gold/30 p-3 sm:p-5">
           <div className="flex items-center gap-3 sm:gap-5">
             <motion.div
               animate={{ y: [0, -5, 0] }}
@@ -243,7 +243,7 @@ function HeroVisualStage({
         initial={{ opacity: 0, scale: 0.92, rotate: direction * -2 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
         transition={{ duration: 0.65, ease: EASE_LUXURY }}
-        className="relative flex aspect-[4/3.1] w-full items-center justify-center rounded-[10px] border border-surface/15 bg-surface/5 p-2.5 sm:aspect-square sm:p-5"
+        className="glass-dark relative flex aspect-[4/3.1] w-full items-center justify-center rounded-[10px] border p-2.5 sm:aspect-square sm:p-5"
       >
         {/* Subtle pulsing champagne-gold core glow */}
         <motion.div
@@ -279,7 +279,7 @@ function HeroVisualStage({
           x: { duration: 0.45, delay: 0.2, ease: EASE_LUXURY },
           y: { duration: 4.2, repeat: Infinity, ease: "easeInOut" },
         }}
-        className="hidden sm:block absolute top-4 right-2 rounded-[10px] border border-gold/35 bg-surface/95 px-4 py-2.5 text-foreground shadow-[0_14px_32px_-8px_rgba(0,0,0,0.4)]"
+        className="glass-modal hidden sm:block absolute top-4 right-2 rounded-[10px] border border-gold/40 px-4 py-2.5 text-foreground"
       >
         <p className="text-[11px] font-medium text-muted-foreground">
           {slide.topCallout.label}
@@ -297,7 +297,7 @@ function HeroVisualStage({
           x: { duration: 0.45, delay: 0.3, ease: EASE_LUXURY },
           y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
         }}
-        className="hidden sm:block absolute bottom-4 left-2 rounded-[10px] border border-border bg-surface/95 px-4 py-2.5 text-foreground shadow-[0_14px_32px_-8px_rgba(0,0,0,0.4)]"
+        className="glass-modal hidden sm:block absolute bottom-4 left-2 rounded-[10px] border px-4 py-2.5 text-foreground"
       >
         <p className="text-[11px] font-medium text-muted-foreground">
           {slide.bottomCallout.label}
@@ -489,7 +489,7 @@ export function HeroSection() {
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.28, ease: EASE_LUXURY }}
-                    className="mt-4 sm:mt-6 inline-flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-[10px] border border-surface/20 bg-surface/8 px-4 py-2 sm:px-5 sm:py-3 text-surface backdrop-blur-xs"
+                    className="glass-dark mt-4 sm:mt-6 inline-flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-[10px] border px-4 py-2 sm:px-5 sm:py-3 text-surface"
                   >
                     <div>
                       <span className="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-gold">
@@ -564,7 +564,7 @@ export function HeroSection() {
               type="button"
               aria-label="Slide sebelumnya"
               onClick={() => goTo(activeIndex - 1)}
-              className="absolute top-26 left-4 z-10 flex size-9 items-center justify-center rounded-[10px] border border-surface/25 bg-navy-deep/85 text-surface backdrop-blur-xs transition-all duration-200 hover:border-gold/70 hover:bg-surface hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:hidden"
+              className="glass-floating absolute top-26 left-4 z-10 flex size-9 items-center justify-center rounded-[10px] border border-gold/25 text-surface transition-all duration-200 hover:border-gold/70 hover:bg-surface hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:hidden"
             >
               <ChevronLeft className="size-5" />
             </button>
@@ -573,7 +573,7 @@ export function HeroSection() {
               type="button"
               aria-label="Slide berikutnya"
               onClick={() => goTo(activeIndex + 1)}
-              className="absolute top-26 right-4 z-10 flex size-9 items-center justify-center rounded-[10px] border border-surface/25 bg-navy-deep/85 text-surface backdrop-blur-xs transition-all duration-200 hover:border-gold/70 hover:bg-surface hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:hidden"
+              className="glass-floating absolute top-26 right-4 z-10 flex size-9 items-center justify-center rounded-[10px] border border-gold/25 text-surface transition-all duration-200 hover:border-gold/70 hover:bg-surface hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:hidden"
             >
               <ChevronRight className="size-5" />
             </button>
@@ -631,7 +631,7 @@ export function HeroSection() {
               </div>
 
               {/* Desktop / Tablet Glass Navigation Cluster + Rolling Counter */}
-              <div className="hidden sm:flex items-center gap-3 rounded-[10px] border border-surface/15 bg-surface/5 px-2.5 py-1.5 backdrop-blur-xs">
+              <div className="glass-dark hidden sm:flex items-center gap-3 rounded-[10px] border px-2.5 py-1.5">
                 <div className="flex items-center gap-1 px-2 text-xs font-bold tabular-nums text-ice/80">
                   <div className="relative h-4 w-5 overflow-hidden text-gold">
                     <AnimatePresence mode="popLayout" initial={false}>
