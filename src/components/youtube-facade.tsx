@@ -53,7 +53,7 @@ export function YouTubeFacade({ youtubeId, title }: YouTubeFacadeProps) {
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,16,32,0.22)_0%,rgba(7,16,32,0.72)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,24,18,0.22)_0%,rgba(6,24,18,0.72)_100%)]"
       />
 
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center">

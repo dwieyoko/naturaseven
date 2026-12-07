@@ -40,7 +40,7 @@ export default function TentangPage() {
         {/* Hero */}
         <section className="pt-4 pb-10 sm:pt-6 sm:pb-14">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[10px] border border-gold/28 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_24px_54px_-18px_rgba(7,16,32,0.52)]">
+            <div className="rounded-[10px] border border-gold/28 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_24px_54px_-18px_rgba(6,24,18,0.52)]">
               <nav
                 aria-label="Breadcrumb"
                 className="mb-6 flex items-center gap-2 text-xs font-medium text-ice/80"

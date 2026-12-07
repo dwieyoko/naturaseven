@@ -74,7 +74,7 @@ async function run() {
     const manifestRes = await fetch(`${BASE_URL}/manifest.webmanifest`);
     assert.equal(manifestRes.status, 200);
     const manifestJson = await manifestRes.json();
-    assert.equal(manifestJson.theme_color, "#071020");
+    assert.equal(manifestJson.theme_color, "#061812");
 
     // 2. Browser Verification (Desktop & Mobile)
     const browser = await launchBrowser();

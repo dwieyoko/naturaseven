@@ -125,7 +125,7 @@ function HeroVisualStage({
           </motion.div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,16,32,0.08)_0%,rgba(7,16,32,0.42)_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(6,24,18,0.08)_0%,rgba(6,24,18,0.42)_100%)]"
           />
         </motion.div>
 
@@ -370,7 +370,7 @@ export function HeroSection() {
           data-active-slide={activeSlide.id}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative w-full overflow-hidden border-b border-gold/20 bg-navy-stage text-surface shadow-[0_24px_56px_-18px_rgba(7,16,32,0.55)]"
+          className="relative w-full overflow-hidden border-b border-gold/20 bg-navy-stage text-surface shadow-[0_24px_56px_-18px_rgba(6,24,18,0.55)]"
         >
           {/* Ambient Animated Parallax Spotlight Backdrop */}
           <motion.div
@@ -383,7 +383,7 @@ export function HeroSection() {
               x: { duration: 1.1, ease: EASE_LUXURY },
               opacity: { duration: 6, repeat: Infinity, ease: "easeInOut" },
             }}
-            className="pointer-events-none absolute -top-24 right-[-10%] h-[460px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(58,108,194,0.34)_0%,rgba(212,175,106,0.08)_42%,transparent_72%)] blur-2xl"
+            className="pointer-events-none absolute -top-24 right-[-10%] h-[460px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(34,128,92,0.34)_0%,rgba(212,175,106,0.08)_42%,transparent_72%)] blur-2xl"
           />
 
           {/* Subtle Champagne Gold top hairline */}

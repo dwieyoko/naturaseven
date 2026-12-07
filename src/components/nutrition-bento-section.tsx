@@ -84,7 +84,7 @@ export function NutritionBentoSection() {
         {/* Bottom 2-column Asymmetric Navy Bento Pair */}
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
           <Reveal delayMs={60} className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-between rounded-[10px] border border-white/15 bg-navy-stage-alt p-7 text-surface sm:p-9 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_38px_-14px_rgba(7,16,32,0.48)]">
+            <div className="flex h-full flex-col justify-between rounded-[10px] border border-white/15 bg-navy-stage-alt p-7 text-surface sm:p-9 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_38px_-14px_rgba(6,24,18,0.48)]">
               <div>
                 <span className="glass-gold flex size-11 items-center justify-center rounded-[10px] border text-gold">
                   <Leaf className="size-5" />
@@ -111,7 +111,7 @@ export function NutritionBentoSection() {
           </Reveal>
 
           <Reveal delayMs={140} className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-between rounded-[10px] border border-gold/28 bg-navy-stage p-7 text-surface sm:p-9 shadow-[inset_0_1px_0_rgba(255,244,214,0.18),0_16px_38px_-14px_rgba(7,16,32,0.5)]">
+            <div className="flex h-full flex-col justify-between rounded-[10px] border border-gold/28 bg-navy-stage p-7 text-surface sm:p-9 shadow-[inset_0_1px_0_rgba(255,244,214,0.18),0_16px_38px_-14px_rgba(6,24,18,0.5)]">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-gold">
                   {SITE_CONFIG.product.shortName} · {SITE_CONFIG.product.packaging}

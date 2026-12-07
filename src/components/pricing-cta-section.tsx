@@ -18,7 +18,7 @@ export function PricingCtaSection() {
     <section id="harga" className="scroll-mt-24 py-18 sm:py-24">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="overflow-hidden rounded-[10px] border border-gold/28 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_24px_54px_-18px_rgba(7,16,32,0.52)]">
+          <div className="overflow-hidden rounded-[10px] border border-gold/28 bg-navy-stage p-6 text-surface sm:p-10 lg:p-14 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_24px_54px_-18px_rgba(6,24,18,0.52)]">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left Product Cutout Stage */}
             <div className="lg:col-span-5">

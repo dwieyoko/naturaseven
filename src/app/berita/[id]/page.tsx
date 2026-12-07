@@ -177,7 +177,7 @@ export default async function BeritaDetailPage({
 
               <Card
                 variant="solid"
-                className="border-gold/25 bg-navy-stage text-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_18px_40px_-16px_rgba(7,16,32,0.5)]"
+                className="border-gold/25 bg-navy-stage text-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_18px_40px_-16px_rgba(6,24,18,0.5)]"
               >
                 <CardContent className="flex flex-col gap-3">
                   <p className="text-base font-extrabold text-surface">

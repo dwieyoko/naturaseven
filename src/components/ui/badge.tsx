@@ -11,7 +11,7 @@ const badgeVariants = cva(
         default: "bg-primary text-primary-foreground shadow-2xs",
         secondary:
           "bg-white/70 text-foreground border-white/85 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]",
-        mint: "bg-white/72 text-primary border-white/85 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_10px_-4px_rgba(7,16,32,0.1)]",
+        mint: "bg-white/72 text-primary border-white/85 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_10px_-4px_rgba(6,24,18,0.1)]",
         blush:
           "bg-white/72 text-primary border-white/85 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]",
         surface:

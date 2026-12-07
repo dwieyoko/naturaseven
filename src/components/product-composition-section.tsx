@@ -33,7 +33,7 @@ export function ProductCompositionSection() {
           {/* Structured Spec Ledger */}
           <Card
             variant="solid"
-            className="lg:col-span-4 border-gold/25 bg-navy-stage text-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_38px_-14px_rgba(11,21,40,0.48)]"
+            className="lg:col-span-4 border-gold/25 bg-navy-stage text-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_38px_-14px_rgba(6,24,18,0.48)]"
           >
             <CardContent className="flex flex-col gap-5">
               <div>
